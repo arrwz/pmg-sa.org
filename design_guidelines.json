@@ -1,0 +1,223 @@
+{
+  "project_name": "Precious Metals and Gemstones Association - Chaumet Aesthetic Haute Joaillerie Portal",
+  "theme": "Chaumet Parisian High Jewellery & Royal Saudi Heritage (Light Luxury with Deep Royal Blue Accents)",
+  "design_philosophy": "Fusion of Chaumet's historic Place Vendôme refinement (alabaster ivory, hairline gold dividers, editorial typography, full-bleed jewellery portraits, deep royal navy accents) with the statutory authority of the Saudi Precious Metals and Gemstones Association (جمعية المعادن الثمينة والأحجار الكريمة).",
+  "archetype": "ARCHETYPE 5: LUXURY & EDITORIAL HAUTE JOAILLERIE",
+  "typography": {
+    "google_fonts_url": "https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;500;600;700&family=Marcellus&family=Tajawal:wght@300;400;500;700&display=swap",
+    "primary_serif_en": "Marcellus, 'Cinzel', 'Playfair Display', serif",
+    "primary_arabic_headings": "'Amiri', 'Tajawal', serif",
+    "secondary_sans_body": "'Tajawal', -apple-system, sans-serif",
+    "rules": {
+      "H1": "text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight uppercase leading-[1.15]",
+      "H2": "text-2xl sm:text-3xl lg:text-4xl font-normal tracking-wide",
+      "H3": "text-xl sm:text-2xl font-medium",
+      "H4": "text-lg sm:text-xl font-normal",
+      "Overline": "text-xs uppercase tracking-[0.3em] font-medium text-[#C5A880]",
+      "Body": "text-base sm:text-sm font-light leading-relaxed text-[#2B2D33]"
+    }
+  },
+  "colors": {
+    "background_primary": "#FAF9F5",
+    "background_alt": "#F3EFE6",
+    "chaumet_royal_blue": "#0A163B",
+    "chaumet_deep_navy": "#050C24",
+    "gold_accent": "#C5A880",
+    "gold_champagne": "#DFCBB5",
+    "text_primary": "#11141A",
+    "text_muted": "#5F6368",
+    "border_subtle": "rgba(197, 168, 128, 0.28)",
+    "border_dark": "rgba(10, 22, 59, 0.12)"
+  },
+  "motion_and_interactions": {
+    "smooth_scroll": "Lenis momentum scroll simulation / CSS smooth-scroll with framer-motion staggered reveals",
+    "kinetic_hero_reveal": "Line-by-line staggered mask clip-path animation for luxury editorial headline",
+    "editorial_ribbon": "Continuous slow marquee of gemstone & precious metal disciplines (الألماس، الزمرد، الياقوت، الذهب الخالص، صياغة التيجان)",
+    "micro_interactions": "Subtle scale zoom on jewelry hover (scale-105 transition duration-700 ease-out), hairline gold borders expanding on focus"
+  },
+  "image_urls": {
+    "hero_necklace": {
+      "url": "https://images.unsplash.com/photo-1790270951146-f59d639d5fa7?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDN8MHwxfHNlYXJjaHwxfHxsdXh1cnklMjBkaWFtb25kJTIwbmVja2xhY2UlMjBqZXdlbHJ5JTIwaGlnaCUyMGpld2VsbGVyeXxlbnwwfHx8fDE3OTY5MTM0NzZ8MA&ixlib=rb-4.1.0&q=85",
+      "category": "Hero Showcase / Classical High Jewellery",
+      "description": "Sparkling diamond necklace draping neoclassical sculpture - Chaumet Vendôme look"
+    },
+    "emerald_ring_craft": {
+      "url": "https://images.unsplash.com/photo-1685970732254-d2d1f43ddc7c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODB8MHwxfHNlYXJjaHwyfHxsdXh1cnklMjBnb2xkJTIwZW1lcmFsZCUyMHJpbmclMjByb3lhbCUyMGRpYW1vbmQlMjBjcm93bnxlbnwwfHx8fDE3OTY5MTM0ODN8MA&ixlib=rb-4.1.0&q=85",
+      "category": "High Jewellery Craftsmanship",
+      "description": "Gloved artisan hand presenting magnificent emerald cocktail ring"
+    },
+    "royal_emerald_tiara": {
+      "url": "https://images.unsplash.com/photo-1690022938776-750770c6604b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODB8MHwxfHNlYXJjaHw0fHxsdXh1cnklMjBnb2xkJTIwZW1lcmFsZCUyMHJpbmclMjByb3lhbCUyMGRpYW1vbmQlMjBjcm93bnxlbnwwfHx8fDE3OTY5MTM0ODN8MA&ixlib=rb-4.1.0&q=85",
+      "category": "Chaumet Signature Tiaras",
+      "description": "Royal emerald and brilliant diamond imperial tiara diadem"
+    },
+    "ruby_tiara_ceremonial": {
+      "url": "https://images.unsplash.com/photo-1762828397342-fdb13be005b6?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzl8MHwxfHNlYXJjaHwxfHxoaWdoJTIwamV3ZWxyeSUyMHJ1YnklMjBzYXBwaGlyZSUyMHRpYXJhJTIwY3JhZnR8ZW58MHx8fHwxNzk2OTEzNDgzfDA&ixlib=rb-4.1.0&q=85",
+      "category": "Haute Joaillerie Gemstones",
+      "description": "Ornate tiara with pigeon-blood ruby cabochons on nocturnal velvet"
+    },
+    "gold_turquoise_set": {
+      "url": "https://images.unsplash.com/photo-1792496834067-b8ab98fbdd73?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDN8MHwxfHNlYXJjaHwzfHxsdXh1cnklMjBkaWFtb25kJTIwbmVja2xhY2UlMjBqZXdlbHJ5JTIwaGlnaCUyMGpld2VsbGVyeXxlbnwwfHx8fDE3OTY5MTM0NzZ8MA&ixlib=rb-4.1.0&q=85",
+      "category": "Curated Gemstones and Goldsmithing",
+      "description": "Gold jewelry suite featuring natural turquoise cabochons and pave diamonds"
+    },
+    "royal_gold_regalia": {
+      "url": "https://images.unsplash.com/photo-1671541830281-1f2e4d10dfb1?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODB8MHwxfHNlYXJjaHwzfHxsdXh1cnklMjBnb2xkJTIwZW1lcmFsZCUyMHJpbmclMjByb3lhbCUyMGRpYW1vbmQlMjBjcm93bnxlbnwwfHx8fDE3OTY5MTM0ODN8MA&ixlib=rb-4.1.0&q=85",
+      "category": "Precious Metals & Crown Regalia",
+      "description": "Sculpted imperial gold crown studded with emeralds and sapphires"
+    }
+  },
+  "partner_logos": [
+    {
+      "name_ar": "جمعية الأزياء",
+      "name_en": "Fashion Association",
+      "badge": "FASHION COMMISSION / SAUDI ARABIA",
+      "img": "https://www.pmg-sa.org/rafed/uploads/website_partners/696e277d23b4e.png"
+    },
+    {
+      "name_ar": "مركز الإعلام والدراسات العربية الروسية",
+      "name_en": "Center Of Information & Arabian Russian Studies",
+      "badge": "RESEARCH & DIPLOMACY",
+      "img": "https://www.pmg-sa.org/rafed/uploads/website_partners/696e2ac7a823c.jpg"
+    },
+    {
+      "name_ar": "مجوهرات المحيسن",
+      "name_en": "Almuhaisen Jewellery",
+      "badge": "HAUTE JOAILLERIE PATRON",
+      "img": "https://www.pmg-sa.org/rafed/uploads/website_partners/696e28559ff61.jpg"
+    }
+  ],
+  "news_items": [
+    {
+      "id": 1,
+      "date": "24 يناير 2026",
+      "date_en": "January 24, 2026",
+      "category_ar": "معايير دولية",
+      "category_en": "International Standards",
+      "title_ar": "زيارة المديرية العامة للمواصفات والمقاييس بوزارة التجارة والصناعة في سلطنة عمان",
+      "title_en": "A visit to the Directorate General for Standards and Metrology in Oman",
+      "snippet_ar": "بحث تعزيز أطر المعايير الفنية والرقابية لمعايرة وصياغة المعادن الثمينة والأحجار الكريمة على المستوى الخليجي.",
+      "snippet_en": "Strengthening bilateral technical benchmarks and precious gemstone assay protocols across the GCC."
+    },
+    {
+      "id": 2,
+      "date": "24 يناير 2026",
+      "date_en": "January 24, 2026",
+      "category_ar": "حضور عالمي",
+      "category_en": "Global Outreach",
+      "title_ar": "زيارة وفد الجمعية إلى عاصمة الألماس مدينة أنتويرب في بلجيكا",
+      "title_en": "Delegation visit to the diamond capital Antwerp, Belgium",
+      "snippet_ar": "لقاءات رفيعة مع بورصة الألماس العالمية لبحث تمكين المصممين السعوديين وتوطين تقنيات الفحص المتقدم.",
+      "snippet_en": "High-level meetings with Antwerp Diamond Bourse to advance gemological testing and Saudi artisan trade."
+    },
+    {
+      "id": 3,
+      "date": "19 يناير 2026",
+      "date_en": "January 19, 2026",
+      "category_ar": "شراكات استراتيجية",
+      "category_en": "Strategic Alliances",
+      "title_ar": "توقيع مذكرة تفاهم بين الجمعية والجمعية الآسيوية للأحجار الكريمة والمجوهرات",
+      "title_en": "Signing of MoU with the Asian Gem & Jewelry Trade Association",
+      "snippet_ar": "اتفاقية تاريخية لتسهيل تبادل المعارف وصقل مهارات صياغة المجوهرات وتوسيع النفاذ للأسواق العالمية.",
+      "snippet_en": "Landmark accord establishing artisan apprenticeships and jewelry trade pathways between Asia and Saudi Arabia."
+    },
+    {
+      "id": 4,
+      "date": "19 يناير 2026",
+      "date_en": "January 19, 2026",
+      "category_ar": "مراكز دولية",
+      "category_en": "Trade Hubs",
+      "title_ar": "زيارة الجمعية لمركز المجوهرات العالمي (JTC) في مدينة بانكوك",
+      "title_en": "Visit to Bangkok Jewelry Trade Center (JTC)",
+      "snippet_ar": "الاطلاع على أحدث مختبرات شهادات الياقوت والزمرد وآليات المزادات الدولية للمجوهرات الفاخرة.",
+      "snippet_en": "Examining state-of-the-art colored gemstone certification laboratories and auction systems in Thailand."
+    },
+    {
+      "id": 5,
+      "date": "19 يناير 2026",
+      "date_en": "January 19, 2026",
+      "category_ar": "صناعة حرة",
+      "category_en": "Industrial Zones",
+      "title_ar": "زيارة مقر جمعية آسيان للأحجار الكريمة بالمنطقة الصناعية الحرة ببانكوك",
+      "title_en": "Tour of ASEAN Gem Association headquarters in Bangkok Free Zone",
+      "snippet_ar": "استكشاف سلاسل التوريد المستدامة ومناطق التصنيع المتخصصة لرفع كفاءة المصانع السعودية الوطنية.",
+      "snippet_en": "Exploration of sustainable supply chains and specialized jewelry free-zone logistics."
+    },
+    {
+      "id": 6,
+      "date": "19 يناير 2026",
+      "date_en": "January 19, 2026",
+      "category_ar": "تعاون ثنائي",
+      "category_en": "Bilateral Exchange",
+      "title_ar": "زيارة وفد جمعية قواندونق الصينية للذهب والمجوهرات إلى مقر الجمعية بالرياض",
+      "title_en": "Visit of Guangdong Gold & Jewelry Association of China to Riyadh HQ",
+      "snippet_ar": "محادثات استثمارية وتقنية لتطوير خطوط صياغة الذهب التراثي والمعاصر بالمملكة.",
+      "snippet_en": "Technical dialogues on high-carat gold manufacturing and contemporary Saudi design heritage."
+    },
+    {
+      "id": 7,
+      "date": "19 يناير 2026",
+      "date_en": "January 19, 2026",
+      "category_ar": "صرح وطني",
+      "category_en": "Institutional",
+      "title_ar": "افتتاح المقر الدائم الجديد لجمعية المعادن الثمينة والأحجار الكريمة",
+      "title_en": "Inauguration of the Association's New Permanent Headquarters",
+      "snippet_ar": "تدشين المعرض الدائم ومختبرات الفحص ومسرعة دعم المصممين والحرفيين السعوديين.",
+      "snippet_en": "Official launch of the Riyadh flagship headquarters, verification labs, and jewelry designer accelerator."
+    },
+    {
+      "id": 8,
+      "date": "09 يناير 2026",
+      "date_en": "January 9, 2026",
+      "category_ar": "حوكمة مؤسسية",
+      "category_en": "Governance",
+      "title_ar": "انعقاد اجتماع الجمعية العمومية العادية وغير العادية لعام 2026",
+      "title_en": "2026 Ordinary & Extraordinary General Assembly Meeting",
+      "snippet_ar": "اعتماد استراتيجية التمكين الحرفي 2030 وتوسيع برامج الرعاية المهنية لقطاع الصاغة الوطني.",
+      "snippet_en": "Endorsement of the 2030 Goldsmithing & Gemological Empowerment roadmap."
+    }
+  ],
+  "layout_sections": [
+    "1. Top Notification Bar (Chaumet Ivory & Hairline Gold): Association Official Registration & Vision 2030 alignment with Language Switcher (AR/EN)",
+    "2. Luxury Crystal Navigation: Chaumet Parisian serif wordmark, Navigation links (عن الجمعية، صياغة ومجوهرات، الأخبار، الشركاء، تواصل معنا), Contact CTA button",
+    "3. Kinetic Hero Section: Editorial split screen / layered tiara portrait, animated line-by-line reveal: 'فن الصياغة الرفيعة ونبض المعادن النفيسة في قلب المملكة', subtitle, dual CTAs ('استكشف المقتنيات', 'انضم للجمعية')",
+    "4. Editorial Ribbon / Marquee: Continuous low-contrast drift with luxury serif typography across stone grey background",
+    "5. About the Association (من نحن - الرؤية والرسالة): Editorial two-column layout with counter metrics (850+ صائغ ومصمم، 12 شراكة دولية، 4 مختبرات معتمدة)",
+    "6. Haute Joaillerie Masterpiece Bento: Asymmetric Tetris grid showcasing tiaras, emerald rings, diamond necklaces, turquoise suites with Chaumet-style labels, carat details, and interactive lightbox preview",
+    "7. Latest Association News (8 Real Items): Refined editorial list with category tags, dates, Arabic/English toggles, expand modal for full report reading",
+    "8. Success Partners: Sophisticated monochrome/gold framed brand presentation for Fashion Association, Russian-Arab Media Center, and Almuhaisen Jewellery",
+    "9. Luxury Membership & Inquiries Contact Form: Connected to backend endpoint `/api/contact` with validation, Sonner toasts, and clear success states",
+    "10. Royal Vendôme-Style Footer: Monumental brand typography, quick links, ministry credentials, and copyright"
+  ],
+  "accessibility_and_testing": {
+    "test_ids": {
+      "language_toggle": "language-toggle-btn",
+      "nav_home": "nav-link-home",
+      "nav_about": "nav-link-about",
+      "nav_gallery": "nav-link-gallery",
+      "nav_news": "nav-link-news",
+      "nav_partners": "nav-link-partners",
+      "nav_contact": "nav-link-contact",
+      "hero_cta_explore": "hero-cta-explore",
+      "hero_cta_join": "hero-cta-join",
+      "news_card_prefix": "news-card-",
+      "contact_form": "association-contact-form",
+      "contact_input_name": "contact-input-name",
+      "contact_input_email": "contact-input-email",
+      "contact_input_phone": "contact-input-phone",
+      "contact_input_subject": "contact-input-subject",
+      "contact_input_message": "contact-input-message",
+      "contact_submit_btn": "contact-submit-btn"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Build a stunning single-page luxury marketing website in React (.js / Tailwind CSS / Framer Motion).",
+    "Strictly follow the Chaumet color palette: Alabaster Ivory (#FAF9F5), Warm Sand/Bone (#F3EFE6), Deep Royal Chaumet Navy (#0A163B / #050C24), and Hairline Gold (#C5A880).",
+    "RTL Arabic must be the default layout, with seamless English toggle in the header that switches language, text orientation, and aligns typography gracefully.",
+    "Import Google Fonts: 'Amiri', 'Tajawal', and 'Marcellus'/'Cinzel' in index.html or index.css for an authentic royal editorial feel.",
+    "Embed all 6 curated high-jewellery imagery URLs and all 3 official partner logos scraped from pmg-sa.org.",
+    "Implement the 8 real association news articles with filterable categories or interactive modal view.",
+    "Equip the Contact Form with mock / real submission to FastAPI backend /api/contact, and show elegant Sonner toasts upon dispatch.",
+    "Include data-testid on every interactive and key informational element per specification."
+  ]
+}

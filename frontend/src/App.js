@@ -1,56 +1,55 @@
-import { useEffect } from "react";
+import { useEffect, useMemo, useState } from "react";
+import Lenis from "lenis";
 import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
-import { HOME } from "@/constants/testIds";
-
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
-
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
-
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
-
-  return (
-    // The marker attribute below lets the platform probe detect the stock splash — remove it with this page
-    <div data-emergent-splash>
-      <header className="App-header">
-        <a
-          data-testid={HOME.emergentLink}
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
-};
+import { Toaster } from "./components/ui/sonner";
+import { LangContext } from "./components/site/lang";
+import { T } from "./content";
+import { Header } from "./components/site/Header";
+import { Hero } from "./components/site/Hero";
+import { Marquee } from "./components/site/Marquee";
+import { About } from "./components/site/About";
+import { Creations } from "./components/site/Creations";
+import { News } from "./components/site/News";
+import { Partners } from "./components/site/Partners";
+import { Contact } from "./components/site/Contact";
+import { Footer } from "./components/site/Footer";
 
 function App() {
+  const [lang, setLang] = useState("ar");
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  }, [lang]);
+
+  useEffect(() => {
+    const lenis = new Lenis({ duration: 1.3, smoothWheel: true });
+    window.__lenis = lenis;
+    let id;
+    const raf = (time) => { lenis.raf(time); id = requestAnimationFrame(raf); };
+    id = requestAnimationFrame(raf);
+    return () => { cancelAnimationFrame(id); lenis.destroy(); window.__lenis = null; };
+  }, []);
+
+  const value = useMemo(() => ({ lang, t: T[lang], toggle: () => setLang((l) => (l === "ar" ? "en" : "ar")) }), [lang]);
+
   return (
-    <div className="App">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
-    </div>
+    <LangContext.Provider value={value}>
+      <div className={`site ${lang === "ar" ? "is-ar" : "is-en"}`}>
+        <Header />
+        <main>
+          <Hero />
+          <Marquee />
+          <About />
+          <Creations />
+          <News />
+          <Partners />
+          <Contact />
+        </main>
+        <Footer />
+        <Toaster position="bottom-center" />
+      </div>
+    </LangContext.Provider>
   );
 }
 
