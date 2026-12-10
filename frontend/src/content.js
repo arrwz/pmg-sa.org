@@ -1,8 +1,10 @@
+import DETAILS from "./newsDetails.json";
+
 export const NEWS_URL = "https://www.pmg-sa.org/news/";
 export const PARTNERS_URL = "https://www.pmg-sa.org/partners/";
 export const ABOUT_URL = "https://www.pmg-sa.org/pages/%D9%85%D9%86-%D9%86%D8%AD%D9%86-who-we-are/";
 
-export const NEWS = [
+const RAW_NEWS = [
   { d: { ar: "السبت، 24 يناير 2026", en: "Saturday, 24 January 2026" }, ar: "زيارة المديرية العامة للمواصفات و المقاييس بوزارة التجارة و الصناعة في سلطنة عمان", en: "A visit to the Directorate General for Standards and Metrology at the Ministry of Commerce and Industry in the Sultanate of Oman", img: "/media/gems.jpg" },
   { d: { ar: "السبت، 24 يناير 2026", en: "Saturday, 24 January 2026" }, ar: "زيارة وفد الجمعية إلى مدينة أنتويرب في بلجيكا", en: "A visit by the Association's delegation to the city of Antwerp, Belgium", img: "/media/ring.jpg" },
   { d: { ar: "الاثنين، 19 يناير 2026", en: "Monday, 19 January 2026" }, ar: "زيارة جمعية المعادن الثمينة والاحجار الكريمة لمركز المجوهرات العالمي JTC في مدينة بانكوك", en: "The Precious Metals and Gemstones Association's Visit to the Global Jewelry Center (JTC) in Bangkok", img: "/media/earrings.jpg" },
@@ -13,17 +15,31 @@ export const NEWS = [
   { d: { ar: "الجمعة، 09 يناير 2026", en: "Friday, 09 January 2026" }, ar: "اجتماع الجمعية العمومية العادية وغير العادية 2026", en: "2026 Ordinary and Extraordinary General Assembly Meeting", img: "/media/artisan.jpg" },
 ];
 
+export const NEWS = RAW_NEWS.map((n, i) => {
+  const d = DETAILS[i];
+  return { ...n, slug: d.slug, url: d.url, body: { ar: d.ar, en: d.en.length ? d.en : d.ar }, imgs: d.imgs.length ? d.imgs : [n.img] };
+});
+
+export const DESIGNS = [
+  { img: "/media/designers/1.jpg", ar: "عقد اللؤلؤ النجدي", en: "Najdi Pearl Necklace", mat: { ar: "ذهب عيار 21 ولؤلؤ طبيعي", en: "21k gold & natural pearls" } },
+  { img: "/media/designers/2.jpg", ar: "سوار سعف النخيل", en: "Palm Frond Cuff", mat: { ar: "ذهب عيار 18 وألماس", en: "18k gold & diamonds" } },
+  { img: "/media/designers/3.jpg", ar: "خاتم المشربية", en: "Mashrabiya Ring", mat: { ar: "زمرد وذهب أصفر", en: "Emerald & yellow gold" } },
+  { img: "/media/designers/4.jpg", ar: "أقراط الياقوت", en: "Ruby Arabesque Earrings", mat: { ar: "ياقوت أحمر وألماس", en: "Ruby & diamonds" } },
+  { img: "/media/designers/5.jpg", ar: "بروش الصقر", en: "Falcon Brooch", mat: { ar: "ألماس وسترين وذهب", en: "Diamonds, citrine & gold" } },
+  { img: "/media/designers/6.jpg", ar: "قلادة الفيروز التراثية", en: "Heritage Turquoise Choker", mat: { ar: "ذهب وفيروز", en: "Gold & turquoise" } },
+];
+
 export const PARTNERS = [
-  { ar: "جمعية الأزياء", en: "Fashion Association", mono: "FA" },
-  { ar: "مركز الإعلام والدراسات العربية الروسية", en: "Center of Information & Arabian Russian Studies", mono: "CIARS" },
-  { ar: "مجوهرات المحيسن", en: "Almuhaisen Jewelry", mono: "AM" },
+  { ar: "جمعية الأزياء", en: "Fashion Association", logo: "/media/partners/fashion.png" },
+  { ar: "مركز الإعلام والدراسات العربية الروسية", en: "Center of Information & Arabian Russian Studies", logo: "/media/partners/ciars.jpg" },
+  { ar: "مجوهرات المحيسن", en: "Almuhaisen Jewelry", logo: "/media/partners/almuhaisen.jpg" },
 ];
 
 export const T = {
   ar: {
     name: "جمعية المعادن الثمينة والأحجار الكريمة",
     short: "المعادن الثمينة",
-    nav: [["about", "عن الجمعية"], ["creations", "المقتنيات"], ["news", "الأخبار"], ["partners", "الشركاء"], ["contact", "تواصل معنا"]],
+    nav: [["about", "عن الجمعية"], ["creations", "المقتنيات"], ["designers", "المصممون"], ["news", "الأخبار"], ["partners", "الشركاء"], ["contact", "تواصل معنا"]],
     switchTo: "EN",
     heroOver: "المملكة العربية السعودية",
     heroLines: ["جمعية المعادن الثمينة", "والأحجار الكريمة"],
@@ -57,11 +73,23 @@ export const T = {
     req: "يرجى تعبئة الاسم والبريد والرسالة.",
     footTag: "نعمل على تطوير قطاع المعادن الثمينة والأحجار الكريمة في المملكة.",
     rights: "جميع الحقوق محفوظة",
+    desOver: "معرض المصممين",
+    desTitle: "أيادٍ سعودية تصوغ الضوء",
+    desSub: "أعمال مختارة للمصممين والحرفيين السعوديين الأعضاء في الجمعية.",
+    designer: "[اسم المصمم/ة]",
+    drag: "اسحب للاستكشاف",
+    back: "العودة إلى الأخبار",
+    gallery: "ألبوم الصور",
+    source: "المصدر: موقع الجمعية",
+    prev: "الخبر السابق",
+    next: "الخبر التالي",
+    notFound: "الخبر غير موجود",
+    admin: { title: "صندوق الرسائل", login: "دخول الإدارة", email: "البريد الإلكتروني", password: "كلمة المرور", signIn: "تسجيل الدخول", logout: "تسجيل الخروج", all: "الكل", new: "جديدة", read: "مقروءة", replied: "تم الرد", empty: "لا توجد رسائل", pick: "اختر رسالة لعرضها", reply: "اكتب ردّك هنا…", sendReply: "الرد عبر البريد", markRead: "تعليم كمقروءة", del: "حذف", yourReply: "ردّك السابق", deleted: "تم حذف الرسالة", saved: "تم حفظ الرد وفتح بريدك لإرساله", bad: "بيانات الدخول غير صحيحة" },
   },
   en: {
     name: "Precious Metals & Gemstones Association",
     short: "Precious Metals",
-    nav: [["about", "About"], ["creations", "Creations"], ["news", "News"], ["partners", "Partners"], ["contact", "Contact"]],
+    nav: [["about", "About"], ["creations", "Creations"], ["designers", "Designers"], ["news", "News"], ["partners", "Partners"], ["contact", "Contact"]],
     switchTo: "عربي",
     heroOver: "Kingdom of Saudi Arabia",
     heroLines: ["Precious Metals", "& Gemstones"],
@@ -95,5 +123,17 @@ export const T = {
     req: "Please fill in name, email and message.",
     footTag: "Developing the precious metals and gemstones sector in the Kingdom.",
     rights: "All rights reserved",
+    desOver: "Designers Gallery",
+    desTitle: "Saudi hands that set light in gold",
+    desSub: "Selected works by Saudi designers and artisans who are members of the Association.",
+    designer: "[Designer name]",
+    drag: "Drag to explore",
+    back: "Back to news",
+    gallery: "Photo album",
+    source: "Source: Association website",
+    prev: "Previous story",
+    next: "Next story",
+    notFound: "Story not found",
+    admin: { title: "Inbox", login: "Admin sign in", email: "Email", password: "Password", signIn: "Sign in", logout: "Sign out", all: "All", new: "New", read: "Read", replied: "Replied", empty: "No messages", pick: "Select a message to view", reply: "Write your reply…", sendReply: "Reply by email", markRead: "Mark as read", del: "Delete", yourReply: "Your previous reply", deleted: "Message deleted", saved: "Reply saved, your email app is opening", bad: "Invalid credentials" },
   },
 };

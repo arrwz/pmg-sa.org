@@ -1,18 +1,22 @@
-# PRD — PMG Saudi (Chaumet-style)
+# PRD — جمعية المعادن الثمينة والأحجار الكريمة (Chaumet-style)
 
 ## Original problem statement
 ابيك تصمم لي واجهة مستخدم مثل موقع شوميه https://www.chaumet.com/ar-sa ويكون على عناصر هذا الموقع https://www.pmg-sa.org/ ثانياً ابني لي صور مجوهرات فاخرة
-
-User choices: luxury informational site (Home, About, News, Partners, Contact); static news from pmg-sa.org + contact form saved to DB; AI-generated jewelry images; Arabic + English toggle.
+Follow-ups: real partner logos; protected admin inbox to read/reply to contact messages; a page per news item with photos and full details; Saudi designers gallery. Keep the association identity (lilac/violet + gold), luxury gemstone/precious metal imagery; use DIN Next LT Arabic font (user upload).
 
 ## Architecture
-- React SPA (framer-motion, lenis), content in src/content.js, components in src/components/site/
-- FastAPI POST /api/contact -> MongoDB `contact_messages`
-- AI jewelry images saved locally in /public/media; SVG gem logo + favicon
+- React SPA (react-router, framer-motion, lenis). Routes: /, /news/:slug, /admin/login, /admin
+- Content: src/content.js + src/newsDetails.json (scraped from pmg-sa.org; photos saved in /public/media/news)
+- FastAPI: POST /api/contact; JWT cookie auth (/api/auth/login|refresh|logout|me); admin /api/admin/messages (GET/PATCH/DELETE); admin seeded from env
+- MongoDB: contact_messages, users, login_attempts
 
-## Implemented (2026-12-10)
-- Kinetic hero (masked line reveal, parallax + 3D mouse tilt, tiara image), slow marquee, About (arch frame + 4 pillars), Creations bento + lightbox, 8 real news titles, 3 partners, contact form w/ toasts, footer, AR/EN RTL/LTR toggle, mobile menu
+## User personas
+- Visitors (members, partners, public) browsing the association; admin staff answering messages
+
+## Implemented
+- 2026-12-10: MVP landing (hero, marquee, about, creations bento, news, partners, contact, AR/EN)
+- 2026-12-10: Brand palette violet + gold, real PMG logo + favicon, 14 AI jewelry images, real partner logos, news detail pages w/ real text + photo albums + lightbox + prev/next, designers gallery (placeholder designer names), admin login + inbox (filters, mark read, reply via email app + saved reply, delete), DIN Next Arabic Bold font
 
 ## Backlog
-- P1: real partner logos (pmg-sa.org blocks downloads), admin inbox for contact messages, real contact info (phone/email/address)
-- P2: individual news pages, newsletter
+- P1: real designer names/works; Regular/Light weights of DIN Next for body text; send replies directly from server (email service)
+- P2: admin CMS for news/designers, newsletter

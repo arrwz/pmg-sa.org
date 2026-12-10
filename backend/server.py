@@ -1,8 +1,15 @@
+from dotenv import load_dotenv
+from pathlib import Path
+load_dotenv(Path(__file__).parent / '.env')
+
 import asyncio
 from contextlib import suppress
-from typing import Annotated, Any, Optional
-from fastapi import FastAPI, APIRouter
-from dotenv import load_dotenv
+from typing import Annotated, Any, Literal, Optional
+from datetime import timedelta
+import bcrypt
+import jwt
+from fastapi import FastAPI, APIRouter, Depends, HTTPException, Request, Response
+from pymongo import ReturnDocument
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
 from pymongo import DESCENDING, IndexModel
@@ -21,6 +28,8 @@ db = client[os.environ['DB_NAME']]
 
 INDEXES: dict[str, list[IndexModel]] = {
     "contact_messages": [IndexModel([("created_at", DESCENDING)], name="created_at_desc")],
+    "users": [IndexModel([("email", 1)], name="email_unique", unique=True)],
+    "login_attempts": [IndexModel([("identifier", 1)], name="identifier")],
 }
 
 
@@ -57,6 +66,75 @@ class ContactIn(BaseModel):
 
 class ContactMessage(BaseDocument, ContactIn):
     created_at: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+    status: Literal["new", "read", "replied"] = "new"
+    reply: str = ""
+    replied_at: Optional[str] = None
+
+
+class LoginIn(BaseModel):
+    email: EmailStr
+    password: str = Field(min_length=1, max_length=200)
+
+
+class MessageUpdate(BaseModel):
+    status: Literal["new", "read", "replied"]
+    reply: Optional[str] = Field(default=None, max_length=10000)
+
+
+JWT_ALG = "HS256"
+
+
+def hash_password(p: str) -> str:
+    return bcrypt.hashpw(p.encode(), bcrypt.gensalt()).decode()
+
+
+def verify_password(p: str, h: str) -> bool:
+    return bcrypt.checkpw(p.encode(), h.encode())
+
+
+def make_token(uid: str, kind: str, delta: timedelta) -> str:
+    payload = {"sub": uid, "type": kind, "exp": datetime.now(timezone.utc) + delta}
+    return jwt.encode(payload, os.environ["JWT_SECRET"], algorithm=JWT_ALG)
+
+
+def set_cookie(response: Response, name: str, value: str, max_age: int):
+    response.set_cookie(name, value, httponly=True, secure=True, samesite="lax", max_age=max_age, path="/")
+
+
+def decode(token: str, kind: str) -> dict:
+    try:
+        payload = jwt.decode(token, os.environ["JWT_SECRET"], algorithms=[JWT_ALG])
+    except jwt.InvalidTokenError:
+        raise HTTPException(401, "Invalid token")
+    if payload.get("type") != kind:
+        raise HTTPException(401, "Invalid token type")
+    return payload
+
+
+def public_user(u: dict) -> dict:
+    return {"id": str(u["_id"]), "email": u["email"], "name": u.get("name", ""), "role": u["role"]}
+
+
+async def current_admin(request: Request) -> dict:
+    token = request.cookies.get("access_token")
+    auth = request.headers.get("Authorization", "")
+    if not token and auth.startswith("Bearer "):
+        token = auth[7:]
+    if not token:
+        raise HTTPException(401, "Not authenticated")
+    payload = decode(token, "access")
+    user = await db.users.find_one({"_id": ObjectId(payload["sub"])})
+    if not user:
+        raise HTTPException(401, "User not found")
+    if user.get("role") != "admin":
+        raise HTTPException(403, "Forbidden")
+    return public_user(user)
+
+
+async def seed_admin():
+    email = os.environ["ADMIN_EMAIL"].lower()
+    if await db.users.find_one({"email": email}) is None:
+        await db.users.insert_one({"email": email, "password_hash": hash_password(os.environ["ADMIN_PASSWORD"]), "name": "Admin", "role": "admin", "created_at": datetime.now(timezone.utc).isoformat()})
 
 
 app = FastAPI()
@@ -76,6 +154,79 @@ async def create_contact(payload: ContactIn):
     return {"ok": True, "id": msg.id}
 
 
+@api_router.post("/auth/login")
+async def login(body: LoginIn, request: Request, response: Response):
+    email = body.email.lower()
+    ip = request.headers.get("x-forwarded-for", request.client.host if request.client else "").split(",")[0].strip()
+    ident = f"{ip}:{email}"
+    now = datetime.now(timezone.utc)
+    att = await db.login_attempts.find_one({"identifier": ident})
+    if att and att.get("locked_until") and datetime.fromisoformat(att["locked_until"]) > now:
+        raise HTTPException(429, "Too many attempts. Try again in 15 minutes.")
+    user = await db.users.find_one({"email": email})
+    if not user or not verify_password(body.password, user["password_hash"]):
+        count = (att or {}).get("count", 0) + 1
+        upd = {"count": 0, "locked_until": (now + timedelta(minutes=15)).isoformat()} if count >= 5 else {"count": count, "locked_until": None}
+        await db.login_attempts.update_one({"identifier": ident}, {"$set": upd}, upsert=True)
+        raise HTTPException(401, "Invalid email or password")
+    await db.login_attempts.delete_one({"identifier": ident})
+    uid = str(user["_id"])
+    set_cookie(response, "access_token", make_token(uid, "access", timedelta(minutes=15)), 900)
+    set_cookie(response, "refresh_token", make_token(uid, "refresh", timedelta(days=7)), 604800)
+    return public_user(user)
+
+
+@api_router.post("/auth/refresh")
+async def refresh(request: Request, response: Response):
+    token = request.cookies.get("refresh_token")
+    if not token:
+        raise HTTPException(401, "Not authenticated")
+    payload = decode(token, "refresh")
+    user = await db.users.find_one({"_id": ObjectId(payload["sub"])})
+    if not user:
+        raise HTTPException(401, "User not found")
+    set_cookie(response, "access_token", make_token(payload["sub"], "access", timedelta(minutes=15)), 900)
+    return public_user(user)
+
+
+@api_router.post("/auth/logout")
+async def logout(response: Response):
+    response.delete_cookie("access_token", path="/")
+    response.delete_cookie("refresh_token", path="/")
+    return {"ok": True}
+
+
+@api_router.get("/auth/me")
+async def me(admin: dict = Depends(current_admin)):
+    return admin
+
+
+@api_router.get("/admin/messages")
+async def list_messages(admin: dict = Depends(current_admin)):
+    docs = await db.contact_messages.find().sort("created_at", DESCENDING).to_list(1000)
+    return [ContactMessage.from_mongo(d).model_dump() for d in docs]
+
+
+@api_router.patch("/admin/messages/{mid}")
+async def update_message(mid: str, body: MessageUpdate, admin: dict = Depends(current_admin)):
+    if not ObjectId.is_valid(mid):
+        raise HTTPException(404, "Not found")
+    upd: dict[str, Any] = {"status": body.status}
+    if body.reply is not None:
+        upd |= {"reply": body.reply, "replied_at": datetime.now(timezone.utc).isoformat()}
+    doc = await db.contact_messages.find_one_and_update({"_id": ObjectId(mid)}, {"$set": upd}, return_document=ReturnDocument.AFTER)
+    if not doc:
+        raise HTTPException(404, "Not found")
+    return ContactMessage.from_mongo(doc).model_dump()
+
+
+@api_router.delete("/admin/messages/{mid}")
+async def delete_message(mid: str, admin: dict = Depends(current_admin)):
+    if not ObjectId.is_valid(mid) or (await db.contact_messages.delete_one({"_id": ObjectId(mid)})).deleted_count == 0:
+        raise HTTPException(404, "Not found")
+    return {"ok": True}
+
+
 app.include_router(api_router)
 
 app.add_middleware(
@@ -92,6 +243,7 @@ logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(level
 @app.on_event("startup")
 async def start_index_build():
     app.state.index_task = asyncio.create_task(ensure_indexes())
+    await seed_admin()
 
 
 @app.on_event("shutdown")

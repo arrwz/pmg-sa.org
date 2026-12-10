@@ -1,0 +1,83 @@
+import { useCallback, useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { toast } from "sonner";
+import { LogOut } from "lucide-react";
+import { useLang } from "../site/lang";
+import { http } from "./api";
+import { MessageDetail } from "./MessageDetail";
+
+const BADGE = { new: "bg-[#E0A526] text-[#1C0D38]", read: "bg-[#F1EAF9] text-[#3D2178]", replied: "bg-[#3D2178] text-white" };
+
+export default function AdminInbox() {
+  const { t } = useLang();
+  const a = t.admin;
+  const navigate = useNavigate();
+  const [items, setItems] = useState(null);
+  const [filter, setFilter] = useState("all");
+  const [sel, setSel] = useState(null);
+
+  const load = useCallback(async () => {
+    try {
+      const { data } = await http.get("/admin/messages");
+      setItems(Array.isArray(data) ? data : []);
+    } catch {
+      navigate("/admin/login");
+    }
+  }, [navigate]);
+
+  useEffect(() => { load(); }, [load]);
+
+  const update = async (id, body, msg) => {
+    const { data } = await http.patch(`/admin/messages/${id}`, body);
+    setItems((xs) => xs.map((x) => (x.id === id ? data : x)));
+    if (msg) toast.success(msg);
+  };
+  const remove = async (id) => {
+    await http.delete(`/admin/messages/${id}`);
+    setItems((xs) => xs.filter((x) => x.id !== id));
+    setSel(null);
+    toast.success(a.deleted);
+  };
+  const open = (m) => { setSel(m.id); if (m.status === "new") update(m.id, { status: "read" }); };
+  const logout = async () => { await http.post("/auth/logout").catch(() => {}); navigate("/admin/login"); };
+
+  const list = (items || []).filter((m) => filter === "all" || m.status === filter);
+  const current = (items || []).find((m) => m.id === sel);
+
+  return (
+    <section data-testid="admin-inbox-page" className="min-h-screen bg-[#FBF8FD]">
+      <div className="bg-[#1C0D38] px-6 pb-10 pt-28 text-[#FBF8FD] lg:px-12">
+        <div className="mx-auto flex max-w-[1440px] items-end justify-between">
+          <h1 className="font-display text-4xl lg:text-6xl">{a.title}</h1>
+          <button data-testid="admin-logout-btn" onClick={logout} className="inline-flex items-center gap-2 text-sm text-[#F3CD6E]"><LogOut className="h-4 w-4" />{a.logout}</button>
+        </div>
+      </div>
+      <div className="mx-auto max-w-[1440px] px-6 py-8 lg:px-12">
+        <div className="mb-6 flex flex-wrap gap-2">
+          {["all", "new", "read", "replied"].map((f) => (
+            <button key={f} data-testid={`admin-filter-${f}`} onClick={() => setFilter(f)} className={`px-4 py-2 text-sm transition-colors ${filter === f ? "bg-[#3D2178] text-white" : "border border-[#3D2178]/20 text-[#3D2178]"}`}>
+              {a[f]} ({(items || []).filter((m) => f === "all" || m.status === f).length})
+            </button>
+          ))}
+        </div>
+        <div className="grid border border-[#3D2178]/15 bg-white lg:grid-cols-[380px_1fr]">
+          <ul data-testid="admin-message-list" className="max-h-[70vh] overflow-y-auto border-b border-[#3D2178]/15 lg:border-b-0 lg:border-e" data-lenis-prevent>
+            {items && !list.length && <li className="p-6 text-[#5E5472]">{a.empty}</li>}
+            {list.map((m) => (
+              <li key={m.id}>
+                <button data-testid={`admin-message-${m.id}`} onClick={() => open(m)} className={`block w-full border-b border-[#3D2178]/10 p-5 text-start transition-colors ${sel === m.id ? "bg-[#F1EAF9]" : "hover:bg-[#FBF8FD]"}`}>
+                  <div className="flex items-center justify-between gap-3">
+                    <span className={`truncate text-[#2E2442] ${m.status === "new" ? "font-bold" : ""}`}>{m.name}</span>
+                    <span className={`shrink-0 px-2 py-0.5 text-xs ${BADGE[m.status]}`}>{a[m.status]}</span>
+                  </div>
+                  <p className="mt-1 truncate text-sm text-[#5E5472]">{m.subject || m.message}</p>
+                </button>
+              </li>
+            ))}
+          </ul>
+          <MessageDetail m={current} a={a} onUpdate={update} onDelete={remove} />
+        </div>
+      </div>
+    </section>
+  );
+}
