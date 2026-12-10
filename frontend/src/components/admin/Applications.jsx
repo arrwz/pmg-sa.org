@@ -12,6 +12,7 @@ const Row = ({ x, a, cats, onStatus, onDelete }) => (
       <p className="font-bold text-[#2E2442]">{x.name}</p>
       <p className="mt-1 text-sm text-[#5E5472]">{new Date(x.created_at).toLocaleString()}</p>
       <span className={`mt-2 inline-block px-2 py-0.5 text-xs ${BADGE[x.status]}`}>{a[x.status]}</span>
+      {x.decision_email_sent && <p data-testid={`admin-application-notified-${x.id}`} className="mt-2 text-xs text-emerald-700">{a.notified}</p>}
     </div>
     <div className="text-sm text-[#2E2442]">
       <p className="font-bold text-[#3D2178]">{cats[x.category]?.name}</p>
@@ -31,19 +32,28 @@ const Row = ({ x, a, cats, onStatus, onDelete }) => (
   </li>
 );
 
-export const Applications = ({ a, cats, onAuthFail }) => {
+export const Applications = ({ a, cats, onAuthFail, onChange }) => {
   const [items, setItems] = useState(null);
   useEffect(() => {
     http.get("/admin/applications").then(({ data }) => setItems(Array.isArray(data) ? data : [])).catch(onAuthFail);
   }, [onAuthFail]);
 
   const onStatus = async (id, status) => {
-    const { data } = await http.patch(`/admin/applications/${id}`, { status });
-    setItems((xs) => xs.map((x) => (x.id === id ? data : x)));
+    if ((status === "accepted" || status === "rejected") && !window.confirm(a.confirmDecision[status])) return;
+    try {
+      const { data } = await http.patch(`/admin/applications/${id}`, { status });
+      setItems((xs) => xs.map((x) => (x.id === id ? data : x)));
+      onChange();
+      if (data.email_sent === true) toast.success(a.decisionSent);
+      else if (data.email_sent === false) toast.error(a.decisionFailed);
+    } catch {
+      toast.error(a.updateFailed);
+    }
   };
   const onDelete = async (id) => {
     await http.delete(`/admin/applications/${id}`);
     setItems((xs) => xs.filter((x) => x.id !== id));
+    onChange();
     toast.success(a.deleted);
   };
 

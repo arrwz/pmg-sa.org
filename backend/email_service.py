@@ -147,6 +147,41 @@ def confirmation_html(name: str, category: str) -> str:
     )
 
 
+def decision_html(name: str, category: str, accepted: bool) -> str:
+    brand = escape(os.environ["EMAIL_FROM_NAME"])
+    if accepted:
+        title = f"مبارك، {escape(name)}"
+        body = (f'<p style="margin:0 0 16px">يسعدنا إبلاغك بقبول طلب انضمامك إلى الجمعية ضمن فئة <strong style="color:#94650A">{escape(category)}</strong>.</p>'
+                '<p style="margin:0 0 16px">سيتواصل معك فريق الجمعية قريبًا لإكمال الإجراءات النهائية للعضوية.</p>'
+                '<p style="margin:0">أهلًا بك عضوًا في منظومة تطوير قطاع المعادن الثمينة والأحجار الكريمة.</p>')
+    else:
+        title = f"عزيزنا {escape(name)}"
+        body = (f'<p style="margin:0 0 16px">نشكرك على اهتمامك بالانضمام إلى الجمعية ضمن فئة <strong style="color:#94650A">{escape(category)}</strong>.</p>'
+                '<p style="margin:0 0 16px">بعد مراجعة طلبك، نعتذر عن عدم إمكانية قبوله في الوقت الحالي.</p>'
+                '<p style="margin:0">يسعدنا استقبال طلبك مجددًا مستقبلًا، ولأي استفسار يمكنك الرد على هذه الرسالة.</p>')
+    return (
+        '<table role="presentation" width="100%" style="background:#1C0D38;padding:32px 0" dir="rtl"><tr><td align="center">'
+        '<table role="presentation" width="600" style="background:#FBF8FD;font-family:Tahoma,Arial,sans-serif">'
+        '<tr><td style="background:#3D2178;padding:36px 32px;text-align:center;border-bottom:3px solid #E0A526">'
+        '<p style="margin:0;color:#F3CD6E;font-size:12px;letter-spacing:3px">&#10022; &#10022; &#10022;</p>'
+        f'<p style="margin:12px 0 0;color:#ffffff;font-size:20px;font-weight:bold">{brand}</p></td></tr>'
+        '<tr><td style="padding:40px 36px;color:#2E2442;font-size:15px;line-height:1.9">'
+        f'<p style="margin:0 0 20px;color:#3D2178;font-size:22px;font-weight:bold">{title}</p>{body}'
+        f'<p style="margin:28px 0 0;color:#5E5472;font-size:13px">مع خالص التحية،<br>{brand}</p></td></tr>'
+        f'<tr><td style="padding:16px 32px;color:#8A7FA0;font-size:11px;background:#F1EAF9">رسالة آلية من {brand}. لا نطلب منك أبدًا كلمات مرور أو بيانات بنكية عبر البريد.</td></tr>'
+        '</table></td></tr></table>'
+    )
+
+
+async def send_decision(to: str, name: str, category: str, accepted: bool) -> bool:
+    subject = "تم قبول طلب عضويتك" if accepted else "بخصوص طلب عضويتك"
+    try:
+        return bool(await send_email(to=to, subject=subject, html=decision_html(name, category, accepted), reply_to=os.environ["NOTIFY_EMAIL"]))
+    except Exception as exc:
+        logger.error("send_decision failed: %s", exc)
+        return False
+
+
 async def notify_applicant(to: str, name: str, category: str) -> None:
     try:
         await send_email(to=to, subject="استلمنا طلب عضويتك المبدئي", html=confirmation_html(name, category), reply_to=os.environ["NOTIFY_EMAIL"])

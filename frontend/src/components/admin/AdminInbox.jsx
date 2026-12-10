@@ -6,6 +6,7 @@ import { useLang } from "../site/lang";
 import { http } from "./api";
 import { MessageDetail } from "./MessageDetail";
 import { Applications } from "./Applications";
+import { Stats } from "./Stats";
 
 const BADGE = { new: "bg-[#E0A526] text-[#1C0D38]", read: "bg-[#F1EAF9] text-[#3D2178]", replied: "bg-[#3D2178] text-white" };
 
@@ -17,6 +18,8 @@ export default function AdminInbox() {
   const [filter, setFilter] = useState("all");
   const [sel, setSel] = useState(null);
   const [tab, setTab] = useState("messages");
+  const [statsKey, setStatsKey] = useState(0);
+  const bump = useCallback(() => setStatsKey((k) => k + 1), []);
   const toLogin = useCallback(() => navigate("/admin/login"), [navigate]);
 
   const load = useCallback(async () => {
@@ -54,6 +57,7 @@ export default function AdminInbox() {
           <h1 className="font-display text-4xl lg:text-6xl">{a.title}</h1>
           <button data-testid="admin-logout-btn" onClick={logout} className="inline-flex items-center gap-2 text-sm text-[#F3CD6E]"><LogOut className="h-4 w-4" />{a.logout}</button>
         </div>
+        <Stats a={a} refreshKey={`${statsKey}-${items?.length}-${(items || []).filter((m) => m.status === "new").length}`} />
         <div className="mx-auto mt-8 flex max-w-[1440px] gap-6">
           {["messages", "applications"].map((k) => (
             <button key={k} data-testid={`admin-tab-${k}`} onClick={() => setTab(k)} className={`border-b-2 pb-2 text-sm transition-colors ${tab === k ? "border-[#E0A526] text-[#FBF8FD]" : "border-transparent text-[#BBADD6]"}`}>{a[k]}</button>
@@ -61,7 +65,7 @@ export default function AdminInbox() {
         </div>
       </div>
       {tab === "applications" ? (
-        <div className="mx-auto max-w-[1440px] px-6 py-8 lg:px-12"><Applications a={a} cats={t.mem.cats} onAuthFail={toLogin} /></div>
+        <div className="mx-auto max-w-[1440px] px-6 py-8 lg:px-12"><Applications a={a} cats={t.mem.cats} onAuthFail={toLogin} onChange={bump} /></div>
       ) : (
       <div className="mx-auto max-w-[1440px] px-6 py-8 lg:px-12">
         <div className="mb-6 flex flex-wrap gap-2">

@@ -20,7 +20,7 @@ from pathlib import Path
 from pydantic import BaseModel, BeforeValidator, ConfigDict, EmailStr, Field
 from datetime import datetime, timezone
 from fastapi import BackgroundTasks
-from email_service import notify_admin, notify_applicant
+from email_service import notify_admin, notify_applicant, send_decision
 import io
 from fastapi.responses import StreamingResponse
 from openpyxl import Workbook
@@ -104,6 +104,8 @@ class MembershipIn(BaseModel):
 class MembershipApplication(BaseDocument, MembershipIn):
     created_at: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
     status: Literal["new", "reviewing", "accepted", "rejected"] = "new"
+    decision_email_sent: Optional[bool] = None
+    decided_at: Optional[str] = None
 
 
 class ApplicationUpdate(BaseModel):
@@ -237,10 +239,29 @@ async def export_applications(admin: dict = Depends(current_admin)):
 async def update_application(aid: str, body: ApplicationUpdate, admin: dict = Depends(current_admin)):
     if not ObjectId.is_valid(aid):
         raise HTTPException(404, "Not found")
-    doc = await db.membership_applications.find_one_and_update({"_id": ObjectId(aid)}, {"$set": {"status": body.status}}, return_document=ReturnDocument.AFTER)
+    doc = await db.membership_applications.find_one_and_update({"_id": ObjectId(aid)}, {"$set": {"status": body.status}}, return_document=ReturnDocument.BEFORE)
     if not doc:
         raise HTTPException(404, "Not found")
-    return MembershipApplication.from_mongo(doc).model_dump()
+    prev = doc["status"]
+    doc["status"] = body.status
+    app_doc = MembershipApplication.from_mongo(doc)
+    email_sent = None
+    if body.status in ("accepted", "rejected") and prev != body.status:
+        email_sent = await send_decision(app_doc.email, app_doc.name, CATEGORY_AR[app_doc.category], body.status == "accepted")
+        await db.membership_applications.update_one({"_id": ObjectId(aid)}, {"$set": {"decision_email_sent": email_sent, "decided_at": datetime.now(timezone.utc).isoformat()}})
+    return {**app_doc.model_dump(), "email_sent": email_sent}
+
+
+@api_router.get("/admin/stats")
+async def admin_stats(admin: dict = Depends(current_admin)):
+    since = (datetime.now(timezone.utc) - timedelta(days=7)).isoformat()
+    week = {"created_at": {"$gte": since}}
+    return {
+        "applications_week": await db.membership_applications.count_documents(week),
+        "applications_pending": await db.membership_applications.count_documents({"status": {"$in": ["new", "reviewing"]}}),
+        "messages_week": await db.contact_messages.count_documents(week),
+        "messages_unread": await db.contact_messages.count_documents({"status": "new"}),
+    }
 
 
 @api_router.delete("/admin/applications/{aid}")
