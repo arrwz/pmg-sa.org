@@ -20,6 +20,7 @@ from pathlib import Path
 from pydantic import BaseModel, BeforeValidator, ConfigDict, EmailStr, Field
 from datetime import datetime, timezone
 from fastapi import BackgroundTasks
+import secrets
 from email_service import notify_admin, notify_applicant, send_decision
 import io
 from fastapi.responses import StreamingResponse
@@ -36,6 +37,7 @@ INDEXES: dict[str, list[IndexModel]] = {
     "contact_messages": [IndexModel([("created_at", DESCENDING)], name="created_at_desc")],
     "users": [IndexModel([("email", 1)], name="email_unique", unique=True)],
     "login_attempts": [IndexModel([("identifier", 1)], name="identifier")],
+    "membership_applications": [IndexModel([("card_token", 1)], name="card_token", sparse=True)],
 }
 
 
@@ -106,6 +108,9 @@ class MembershipApplication(BaseDocument, MembershipIn):
     status: Literal["new", "reviewing", "accepted", "rejected"] = "new"
     decision_email_sent: Optional[bool] = None
     decided_at: Optional[str] = None
+    member_no: Optional[str] = None
+    card_token: Optional[str] = None
+    member_since: Optional[str] = None
 
 
 class ApplicationUpdate(BaseModel):
@@ -236,7 +241,7 @@ async def export_applications(admin: dict = Depends(current_admin)):
 
 
 @api_router.patch("/admin/applications/{aid}")
-async def update_application(aid: str, body: ApplicationUpdate, admin: dict = Depends(current_admin)):
+async def update_application(aid: str, body: ApplicationUpdate, request: Request, admin: dict = Depends(current_admin)):
     if not ObjectId.is_valid(aid):
         raise HTTPException(404, "Not found")
     doc = await db.membership_applications.find_one_and_update({"_id": ObjectId(aid)}, {"$set": {"status": body.status}}, return_document=ReturnDocument.BEFORE)
@@ -246,10 +251,32 @@ async def update_application(aid: str, body: ApplicationUpdate, admin: dict = De
     doc["status"] = body.status
     app_doc = MembershipApplication.from_mongo(doc)
     email_sent = None
+    card = None
+    if body.status == "accepted" and prev != "accepted":
+        if not app_doc.member_no:
+            now = datetime.now(timezone.utc)
+            seq = (await db.counters.find_one_and_update({"_id": "member_no"}, {"$inc": {"seq": 1}}, upsert=True, return_document=ReturnDocument.AFTER))["seq"]
+            app_doc.member_no = f"PMG-{now.year}-{seq:04d}"
+            app_doc.card_token = secrets.token_urlsafe(16)
+            app_doc.member_since = now.strftime("%Y/%m/%d")
+            await db.membership_applications.update_one({"_id": ObjectId(aid)}, {"$set": {"member_no": app_doc.member_no, "card_token": app_doc.card_token, "member_since": app_doc.member_since}})
+        origin = request.headers.get("origin", "")
+        base = origin.rstrip("/") if origin.startswith("https://") else ""
+        card = {"name": app_doc.name, "category": CATEGORY_AR[app_doc.category], "member_no": app_doc.member_no, "since": app_doc.member_since,
+                "base": base, "url": f"{base}/card/{app_doc.card_token}" if base else ""}
     if body.status in ("accepted", "rejected") and prev != body.status:
-        email_sent = await send_decision(app_doc.email, app_doc.name, CATEGORY_AR[app_doc.category], body.status == "accepted")
+        email_sent = await send_decision(app_doc.email, app_doc.name, CATEGORY_AR[app_doc.category], body.status == "accepted", card)
         await db.membership_applications.update_one({"_id": ObjectId(aid)}, {"$set": {"decision_email_sent": email_sent, "decided_at": datetime.now(timezone.utc).isoformat()}})
     return {**app_doc.model_dump(), "email_sent": email_sent}
+
+
+@api_router.get("/cards/{token}")
+async def get_card(token: str):
+    doc = await db.membership_applications.find_one({"card_token": token, "status": "accepted"})
+    if not doc:
+        raise HTTPException(404, "Card not found")
+    a = MembershipApplication.from_mongo(doc)
+    return {"name": a.name, "category": a.category, "member_no": a.member_no, "member_since": a.member_since}
 
 
 @api_router.get("/admin/stats")

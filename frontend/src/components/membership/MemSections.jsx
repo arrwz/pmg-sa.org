@@ -9,7 +9,7 @@ export const MemHero = ({ m }) => (
     <div className="grain absolute inset-0 pointer-events-none" />
     <div className="relative mx-auto w-full max-w-[1440px] px-6 pb-20 pt-32 lg:px-12 lg:pb-28">
       <Overline light>{m.over}</Overline>
-      <h1 data-testid="membership-title" className="mt-8 font-display text-5xl leading-[1.15] sm:text-6xl lg:text-8xl">
+      <h1 data-testid="membership-title" className="mt-8 font-display text-4xl leading-[1.3] sm:text-5xl lg:text-6xl">
         {m.title.map((line, i) => (
           <span key={line} className="block overflow-hidden pb-2">
             <motion.span className={`block ${i ? "text-[#F3CD6E]" : ""}`} initial={{ y: "110%" }} animate={{ y: 0 }} transition={{ duration: 1.2, delay: 0.4 + i * 0.18, ease: EASE }}>{line}</motion.span>

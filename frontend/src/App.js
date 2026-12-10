@@ -19,6 +19,7 @@ import NewsDetail from "./components/site/NewsDetail";
 import AdminLogin from "./components/admin/AdminLogin";
 import AdminInbox from "./components/admin/AdminInbox";
 import Membership from "./components/membership/Membership";
+import MemberCard from "./components/membership/MemberCard";
 
 const Home = () => {
   const { state } = useLocation();
@@ -80,6 +81,7 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/news/:slug" element={<NewsDetail />} />
             <Route path="/membership" element={<Membership />} />
+            <Route path="/card/:token" element={<MemberCard />} />
             <Route path="/admin/login" element={<AdminLogin />} />
             <Route path="/admin" element={<AdminInbox />} />
           </Routes>

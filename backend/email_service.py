@@ -147,13 +147,32 @@ def confirmation_html(name: str, category: str) -> str:
     )
 
 
-def decision_html(name: str, category: str, accepted: bool) -> str:
+def card_html(card: dict) -> str:
+    logo = f'<img src="{escape(card["base"])}/media/pmg-widelogow.png" alt="" width="170" style="display:block;border:0">' if card.get("base") else ""
+    link = (f'<p style="margin:20px 0 0;text-align:center"><a href="{escape(card["url"])}" style="display:inline-block;background:#E0A526;color:#1C0D38;padding:12px 28px;text-decoration:none;font-weight:bold;font-size:14px">عرض بطاقتك الرقمية</a></p>') if card.get("url") else ""
+    return (
+        '<table role="presentation" width="100%" style="margin:28px 0 0"><tr><td align="center">'
+        '<table role="presentation" width="460" style="background:#2A1550;border:1px solid #E0A526;border-radius:14px" dir="rtl">'
+        f'<tr><td style="padding:22px 26px 0">{logo}</td></tr>'
+        '<tr><td style="padding:26px 26px 4px;color:#F3CD6E;font-size:11px;letter-spacing:2px">بطاقة عضوية</td></tr>'
+        f'<tr><td style="padding:0 26px;color:#ffffff;font-size:24px;font-weight:bold">{escape(card["name"])}</td></tr>'
+        f'<tr><td style="padding:6px 26px 0;color:#D2C6E6;font-size:13px">{escape(card["category"])}</td></tr>'
+        '<tr><td style="padding:22px 26px 24px"><table role="presentation" width="100%"><tr>'
+        f'<td style="color:#BBADD6;font-size:10px">رقم العضوية<br><span dir="ltr" style="color:#F3CD6E;font-size:17px;font-weight:bold;letter-spacing:2px">{escape(card["member_no"])}</span></td>'
+        f'<td style="color:#BBADD6;font-size:10px;text-align:left">عضو منذ<br><span style="color:#ffffff;font-size:15px">{escape(card["since"])}</span></td>'
+        '</tr></table></td></tr></table>'
+        f'{link}</td></tr></table>'
+    )
+
+
+def decision_html(name: str, category: str, accepted: bool, card: dict | None = None) -> str:
     brand = escape(os.environ["EMAIL_FROM_NAME"])
     if accepted:
         title = f"مبارك، {escape(name)}"
         body = (f'<p style="margin:0 0 16px">يسعدنا إبلاغك بقبول طلب انضمامك إلى الجمعية ضمن فئة <strong style="color:#94650A">{escape(category)}</strong>.</p>'
                 '<p style="margin:0 0 16px">سيتواصل معك فريق الجمعية قريبًا لإكمال الإجراءات النهائية للعضوية.</p>'
-                '<p style="margin:0">أهلًا بك عضوًا في منظومة تطوير قطاع المعادن الثمينة والأحجار الكريمة.</p>')
+                '<p style="margin:0">أهلًا بك عضوًا في منظومة تطوير قطاع المعادن الثمينة والأحجار الكريمة، وهذه بطاقة عضويتك الرقمية:</p>'
+                + (card_html(card) if card else ""))
     else:
         title = f"عزيزنا {escape(name)}"
         body = (f'<p style="margin:0 0 16px">نشكرك على اهتمامك بالانضمام إلى الجمعية ضمن فئة <strong style="color:#94650A">{escape(category)}</strong>.</p>'
@@ -173,10 +192,10 @@ def decision_html(name: str, category: str, accepted: bool) -> str:
     )
 
 
-async def send_decision(to: str, name: str, category: str, accepted: bool) -> bool:
-    subject = "تم قبول طلب عضويتك" if accepted else "بخصوص طلب عضويتك"
+async def send_decision(to: str, name: str, category: str, accepted: bool, card: dict | None = None) -> bool:
+    subject = "تم قبول طلب عضويتك — بطاقة عضويتك الرقمية" if accepted else "بخصوص طلب عضويتك"
     try:
-        return bool(await send_email(to=to, subject=subject, html=decision_html(name, category, accepted), reply_to=os.environ["NOTIFY_EMAIL"]))
+        return bool(await send_email(to=to, subject=subject, html=decision_html(name, category, accepted, card), reply_to=os.environ["NOTIFY_EMAIL"]))
     except Exception as exc:
         logger.error("send_decision failed: %s", exc)
         return False

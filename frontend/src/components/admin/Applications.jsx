@@ -13,6 +13,7 @@ const Row = ({ x, a, cats, onStatus, onDelete }) => (
       <p className="mt-1 text-sm text-[#5E5472]">{new Date(x.created_at).toLocaleString()}</p>
       <span className={`mt-2 inline-block px-2 py-0.5 text-xs ${BADGE[x.status]}`}>{a[x.status]}</span>
       {x.decision_email_sent && <p data-testid={`admin-application-notified-${x.id}`} className="mt-2 text-xs text-emerald-700">{a.notified}</p>}
+      {x.member_no && <a data-testid={`admin-application-card-${x.id}`} href={`/card/${x.card_token}`} target="_blank" rel="noreferrer" dir="ltr" className="mt-1 block text-xs font-bold text-[#94650A] underline-offset-4 hover:underline">{x.member_no}</a>}
     </div>
     <div className="text-sm text-[#2E2442]">
       <p className="font-bold text-[#3D2178]">{cats[x.category]?.name}</p>
