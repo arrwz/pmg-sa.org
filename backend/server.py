@@ -19,6 +19,8 @@ import logging
 from pathlib import Path
 from pydantic import BaseModel, BeforeValidator, ConfigDict, EmailStr, Field
 from datetime import datetime, timezone
+from fastapi import BackgroundTasks
+from email_service import notify_admin
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
@@ -79,6 +81,29 @@ class LoginIn(BaseModel):
 class MessageUpdate(BaseModel):
     status: Literal["new", "read", "replied"]
     reply: Optional[str] = Field(default=None, max_length=10000)
+
+
+CATEGORY_AR = {"regular": "عضوية عادية", "affiliate": "عضوية منتسبة"}
+
+
+class MembershipIn(BaseModel):
+    name: str = Field(min_length=1, max_length=120)
+    email: EmailStr
+    phone: str = Field(min_length=5, max_length=40)
+    city: str = Field(default="", max_length=80)
+    organization: str = Field(default="", max_length=160)
+    activity: str = Field(default="", max_length=160)
+    category: Literal["regular", "affiliate"]
+    notes: str = Field(default="", max_length=3000)
+
+
+class MembershipApplication(BaseDocument, MembershipIn):
+    created_at: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+    status: Literal["new", "reviewing", "accepted", "rejected"] = "new"
+
+
+class ApplicationUpdate(BaseModel):
+    status: Literal["new", "reviewing", "accepted", "rejected"]
 
 
 JWT_ALG = "HS256"
@@ -147,11 +172,48 @@ async def root():
 
 
 @api_router.post("/contact")
-async def create_contact(payload: ContactIn):
+async def create_contact(payload: ContactIn, tasks: BackgroundTasks):
     msg = ContactMessage(**payload.model_dump())
     res = await db.contact_messages.insert_one(msg.to_mongo())
     msg.id = str(res.inserted_id)
+    tasks.add_task(notify_admin, "رسالة جديدة من نموذج راسلنا", [
+        ("الاسم", msg.name), ("البريد", msg.email), ("الجوال", msg.phone), ("الموضوع", msg.subject), ("الرسالة", msg.message),
+    ], msg.email)
     return {"ok": True, "id": msg.id}
+
+
+@api_router.post("/membership")
+async def create_membership(payload: MembershipIn, tasks: BackgroundTasks):
+    app_doc = MembershipApplication(**payload.model_dump())
+    res = await db.membership_applications.insert_one(app_doc.to_mongo())
+    tasks.add_task(notify_admin, f"طلب عضوية جديد: {CATEGORY_AR[app_doc.category]}", [
+        ("الاسم", app_doc.name), ("البريد", app_doc.email), ("الجوال", app_doc.phone), ("المدينة", app_doc.city),
+        ("جهة العمل", app_doc.organization), ("النشاط", app_doc.activity), ("الفئة", CATEGORY_AR[app_doc.category]), ("ملاحظات", app_doc.notes),
+    ], app_doc.email)
+    return {"ok": True, "id": str(res.inserted_id)}
+
+
+@api_router.get("/admin/applications")
+async def list_applications(admin: dict = Depends(current_admin)):
+    docs = await db.membership_applications.find().sort("created_at", DESCENDING).to_list(1000)
+    return [MembershipApplication.from_mongo(d).model_dump() for d in docs]
+
+
+@api_router.patch("/admin/applications/{aid}")
+async def update_application(aid: str, body: ApplicationUpdate, admin: dict = Depends(current_admin)):
+    if not ObjectId.is_valid(aid):
+        raise HTTPException(404, "Not found")
+    doc = await db.membership_applications.find_one_and_update({"_id": ObjectId(aid)}, {"$set": {"status": body.status}}, return_document=ReturnDocument.AFTER)
+    if not doc:
+        raise HTTPException(404, "Not found")
+    return MembershipApplication.from_mongo(doc).model_dump()
+
+
+@api_router.delete("/admin/applications/{aid}")
+async def delete_application(aid: str, admin: dict = Depends(current_admin)):
+    if not ObjectId.is_valid(aid) or (await db.membership_applications.delete_one({"_id": ObjectId(aid)})).deleted_count == 0:
+        raise HTTPException(404, "Not found")
+    return {"ok": True}
 
 
 @api_router.post("/auth/login")

@@ -24,7 +24,7 @@ export const Hero = () => {
   return (
     <section id="top" ref={ref} onMouseMove={onMove} data-testid="hero-section" className="relative h-[100svh] min-h-[640px] overflow-hidden bg-[#1C0D38] text-[#FBF8FD]" style={{ perspective: 1200 }}>
       <motion.div style={{ scale, rotateX: rx, rotateY: ry }} className="absolute inset-0">
-        <motion.img initial={{ opacity: 0, filter: "brightness(0.2)" }} animate={{ opacity: 1, filter: "brightness(1)" }} transition={{ duration: 2.4, ease: EASE }} src="/media/tiara.jpg" alt="Diamond tiara" className="h-full w-full object-cover object-center" />
+        <motion.video initial={{ opacity: 0, filter: "brightness(0.2)" }} animate={{ opacity: 1, filter: "brightness(1)" }} transition={{ duration: 2.4, ease: EASE }} src="/media/hero.mp4" poster="/media/hero-poster.jpg" autoPlay muted loop playsInline preload="auto" aria-label="Diamond tiara" data-testid="hero-video" className="h-full w-full object-cover object-center" />
       </motion.div>
       <div className="absolute inset-0 bg-gradient-to-t from-[#1C0D38] via-[#1C0D38]/40 to-[#1C0D38]/30" />
       <div className="absolute inset-0 spotlight pointer-events-none" />

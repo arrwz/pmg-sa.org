@@ -16,6 +16,7 @@ Follow-ups: real partner logos; protected admin inbox to read/reply to contact m
 ## Implemented
 - 2026-12-10: MVP landing (hero, marquee, about, creations bento, news, partners, contact, AR/EN)
 - 2026-12-10: Brand palette violet + gold, real PMG logo + favicon, 14 AI jewelry images, real partner logos, news detail pages w/ real text + photo albums + lightbox + prev/next, designers gallery (placeholder designer names), admin login + inbox (filters, mark read, reply via email app + saved reply, delete), DIN Next Arabic Bold font
+- 2026-12-10: Email alerts (Emergent managed Resend) to NOTIFY_EMAIL=info@pmg-sa.org for every contact message & membership application; /membership page (regular + affiliate, placeholder descriptions/perks) with application form -> membership_applications; admin "Applications" tab (status new/reviewing/accepted/rejected, delete); hero is now a 10s looping cinematic video (fal.ai Kling 2.5 Turbo Pro, image-to-video from tiara, /media/hero.mp4 + poster)
 
 ## Backlog
 - P1: real designer names/works; Regular/Light weights of DIN Next for body text; send replies directly from server (email service)

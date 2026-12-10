@@ -5,7 +5,7 @@ export const Footer = () => {
   const { t } = useLang();
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  const go = (id) => (pathname !== "/" ? navigate("/", { state: { scrollTo: id } }) : scrollToId(id));
+  const go = (id) => (id === "membership" ? navigate("/membership") : pathname !== "/" ? navigate("/", { state: { scrollTo: id } }) : scrollToId(id));
   return (
     <footer data-testid="site-footer" className="bg-[#1C0D38] pt-24 pb-10 text-[#FBF8FD]">
       <div className="mx-auto max-w-[1440px] px-6 lg:px-12">

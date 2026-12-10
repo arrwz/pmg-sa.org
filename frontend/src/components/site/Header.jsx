@@ -20,7 +20,8 @@ export const Header = () => {
 
   const go = (id) => {
     setOpen(false);
-    if (pathname !== "/") navigate("/", { state: { scrollTo: id } });
+    if (id === "membership") navigate("/membership");
+    else if (pathname !== "/") navigate("/", { state: { scrollTo: id } });
     else scrollToId(id);
   };
   const tone = solid ? "text-[#3D2178]" : "text-[#FBF8FD]";
