@@ -127,6 +127,33 @@ def notification_html(title: str, fields: list[tuple[str, str]]) -> str:
     )
 
 
+def confirmation_html(name: str, category: str) -> str:
+    brand = escape(os.environ["EMAIL_FROM_NAME"])
+    return (
+        '<table role="presentation" width="100%" style="background:#1C0D38;padding:32px 0" dir="rtl"><tr><td align="center">'
+        '<table role="presentation" width="600" style="background:#FBF8FD;font-family:Tahoma,Arial,sans-serif">'
+        f'<tr><td style="background:#3D2178;padding:36px 32px;text-align:center;border-bottom:3px solid #E0A526">'
+        f'<p style="margin:0;color:#F3CD6E;font-size:12px;letter-spacing:3px">&#10022; &#10022; &#10022;</p>'
+        f'<p style="margin:12px 0 0;color:#ffffff;font-size:20px;font-weight:bold">{brand}</p></td></tr>'
+        '<tr><td style="padding:40px 36px;color:#2E2442;font-size:15px;line-height:1.9">'
+        f'<p style="margin:0 0 20px;color:#3D2178;font-size:22px;font-weight:bold">شكرًا لك، {escape(name)}</p>'
+        f'<p style="margin:0 0 16px">استلمنا طلب انضمامك المبدئي إلى الجمعية ضمن فئة <strong style="color:#94650A">{escape(category)}</strong>.</p>'
+        '<p style="margin:0 0 16px">سيقوم فريق الجمعية بمراجعة طلبك، والتواصل معك لاستكمال إجراءات العضوية والمستندات المطلوبة.</p>'
+        '<p style="margin:0">يسعدنا اهتمامك بقطاع المعادن الثمينة والأحجار الكريمة، ونتطلع إلى انضمامك.</p>'
+        '<table role="presentation" width="100%" style="margin-top:32px"><tr><td style="border-top:1px solid #E0A526;width:60px"></td><td></td></tr></table>'
+        f'<p style="margin:16px 0 0;color:#5E5472;font-size:13px">مع خالص التحية،<br>{brand}</p></td></tr>'
+        f'<tr><td style="padding:16px 32px;color:#8A7FA0;font-size:11px;background:#F1EAF9">هذه رسالة تأكيد آلية من {brand}. لا نطلب منك أبدًا كلمات مرور أو بيانات بنكية عبر البريد.</td></tr>'
+        '</table></td></tr></table>'
+    )
+
+
+async def notify_applicant(to: str, name: str, category: str) -> None:
+    try:
+        await send_email(to=to, subject="استلمنا طلب عضويتك المبدئي", html=confirmation_html(name, category), reply_to=os.environ["NOTIFY_EMAIL"])
+    except Exception as exc:
+        logger.error("notify_applicant failed: %s", exc)
+
+
 async def notify_admin(title: str, fields: list[tuple[str, str]], reply_to: str | None) -> None:
     try:
         await send_email(to=os.environ["NOTIFY_EMAIL"], subject=title, html=notification_html(title, fields), reply_to=reply_to)

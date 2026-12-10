@@ -30,10 +30,15 @@ const Card = ({ id, c, i, m, onApply }) => {
         <span className={`font-display text-sm ${dark ? "text-[#F3CD6E]" : "text-[#94650A]"}`}>0{i + 1}</span>
         <h3 className="mt-6 font-display text-4xl lg:text-5xl">{c.name}</h3>
         <p className={`mt-5 leading-relaxed ${dark ? "text-[#E9E1F5]" : "text-[#5E5472]"}`}>{c.desc}</p>
-        <ul className="mt-8 space-y-4">
+        <p className={`mt-10 text-xs tracking-[0.25em] uppercase ${dark ? "text-[#F3CD6E]" : "text-[#94650A]"}`}>{m.perksLabel}</p>
+        <ul className="mt-4 space-y-3">
           {c.perks.map((p) => (
-            <li key={p} className="flex items-center gap-3"><Check className="h-4 w-4 shrink-0 text-[#E0A526]" /><span className={dark ? "text-[#FBF8FD]" : "text-[#2E2442]"}>{p}</span></li>
+            <li key={p} className="flex items-start gap-3"><Check className="mt-1 h-4 w-4 shrink-0 text-[#E0A526]" /><span className={dark ? "text-[#FBF8FD]" : "text-[#2E2442]"}>{p}</span></li>
           ))}
+        </ul>
+        <p className={`mt-8 text-xs tracking-[0.25em] uppercase ${dark ? "text-[#F3CD6E]" : "text-[#94650A]"}`}>{m.termsLabel}</p>
+        <ul className={`mt-4 space-y-2 border-s pe-0 ps-4 text-sm ${dark ? "border-[#F3CD6E]/40 text-[#E9E1F5]" : "border-[#E0A526]/50 text-[#5E5472]"}`}>
+          {c.terms.map((p) => <li key={p}>{p}</li>)}
         </ul>
         <div className="flex-1" />
         <button data-testid={`membership-apply-${id}`} onClick={() => onApply(id)} className={`mt-12 self-start ${dark ? "btn-gold" : "inline-flex items-center bg-[#3D2178] px-9 py-4 text-[0.8rem] tracking-[0.2em] text-white transition-colors duration-500 hover:bg-[#1C0D38]"}`}>{m.apply}</button>
@@ -50,6 +55,7 @@ export const MemCategories = ({ m, onApply }) => (
       <div className="mt-16 grid gap-6 lg:grid-cols-2">
         {Object.entries(m.cats).map(([id, c], i) => <Card key={id} id={id} c={c} i={i} m={m} onApply={onApply} />)}
       </div>
+      <p data-testid="membership-note" className="mt-8 text-sm text-[#5E5472]">{m.note}</p>
     </div>
   </section>
 );

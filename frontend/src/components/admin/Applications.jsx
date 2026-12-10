@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { Trash2 } from "lucide-react";
+import { Trash2, Download } from "lucide-react";
 import { http } from "./api";
 
 const STATUSES = ["new", "reviewing", "accepted", "rejected"];
@@ -47,10 +47,26 @@ export const Applications = ({ a, cats, onAuthFail }) => {
     toast.success(a.deleted);
   };
 
+  const exportXlsx = async () => {
+    const { data } = await http.get("/admin/applications/export", { responseType: "blob" });
+    const url = URL.createObjectURL(data);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `membership-applications-${new Date().toISOString().slice(0, 10)}.xlsx`;
+    link.click();
+    URL.revokeObjectURL(url);
+  };
+
   return (
-    <ul data-testid="admin-application-list" className="border border-[#3D2178]/15 bg-white">
-      {items && !items.length && <li className="p-6 text-[#5E5472]">{a.empty}</li>}
-      {(items || []).map((x) => <Row key={x.id} x={x} a={a} cats={cats} onStatus={onStatus} onDelete={onDelete} />)}
-    </ul>
+    <>
+      <div className="mb-6 flex items-center justify-between">
+        <p className="text-sm text-[#5E5472]">{(items || []).length} {a.applications}</p>
+        <button data-testid="admin-export-xlsx-btn" onClick={exportXlsx} disabled={!items?.length} className="inline-flex items-center gap-2 bg-[#3D2178] px-5 py-2.5 text-sm text-white transition-colors hover:bg-[#2A1550] disabled:opacity-40"><Download className="h-4 w-4" />{a.export}</button>
+      </div>
+      <ul data-testid="admin-application-list" className="border border-[#3D2178]/15 bg-white">
+        {items && !items.length && <li className="p-6 text-[#5E5472]">{a.empty}</li>}
+        {(items || []).map((x) => <Row key={x.id} x={x} a={a} cats={cats} onStatus={onStatus} onDelete={onDelete} />)}
+      </ul>
+    </>
   );
 };

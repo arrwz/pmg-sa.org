@@ -20,7 +20,11 @@ from pathlib import Path
 from pydantic import BaseModel, BeforeValidator, ConfigDict, EmailStr, Field
 from datetime import datetime, timezone
 from fastapi import BackgroundTasks
-from email_service import notify_admin
+from email_service import notify_admin, notify_applicant
+import io
+from fastapi.responses import StreamingResponse
+from openpyxl import Workbook
+from openpyxl.styles import Font, PatternFill, Alignment
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
@@ -185,7 +189,11 @@ async def create_contact(payload: ContactIn, tasks: BackgroundTasks):
 @api_router.post("/membership")
 async def create_membership(payload: MembershipIn, tasks: BackgroundTasks):
     app_doc = MembershipApplication(**payload.model_dump())
+    since = (datetime.now(timezone.utc) - timedelta(hours=1)).isoformat()
+    recent = await db.membership_applications.count_documents({"email": app_doc.email, "created_at": {"$gte": since}})
     res = await db.membership_applications.insert_one(app_doc.to_mongo())
+    if recent < 3:
+        tasks.add_task(notify_applicant, app_doc.email, app_doc.name, CATEGORY_AR[app_doc.category])
     tasks.add_task(notify_admin, f"طلب عضوية جديد: {CATEGORY_AR[app_doc.category]}", [
         ("الاسم", app_doc.name), ("البريد", app_doc.email), ("الجوال", app_doc.phone), ("المدينة", app_doc.city),
         ("جهة العمل", app_doc.organization), ("النشاط", app_doc.activity), ("الفئة", CATEGORY_AR[app_doc.category]), ("ملاحظات", app_doc.notes),
@@ -197,6 +205,32 @@ async def create_membership(payload: MembershipIn, tasks: BackgroundTasks):
 async def list_applications(admin: dict = Depends(current_admin)):
     docs = await db.membership_applications.find().sort("created_at", DESCENDING).to_list(1000)
     return [MembershipApplication.from_mongo(d).model_dump() for d in docs]
+
+
+STATUS_AR = {"new": "جديدة", "reviewing": "قيد المراجعة", "accepted": "مقبول", "rejected": "مرفوض"}
+
+
+@api_router.get("/admin/applications/export")
+async def export_applications(admin: dict = Depends(current_admin)):
+    docs = await db.membership_applications.find().sort("created_at", DESCENDING).to_list(10000)
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "طلبات العضوية"
+    ws.sheet_view.rightToLeft = True
+    ws.append(["التاريخ", "الاسم", "البريد", "الجوال", "المدينة", "جهة العمل", "مجال النشاط", "الفئة", "الحالة", "ملاحظات"])
+    for cell in ws[1]:
+        cell.font = Font(bold=True, color="FFFFFF")
+        cell.fill = PatternFill("solid", fgColor="3D2178")
+        cell.alignment = Alignment(horizontal="center")
+    for d in docs:
+        a = MembershipApplication.from_mongo(d)
+        ws.append([a.created_at[:16].replace("T", " "), a.name, a.email, a.phone, a.city, a.organization, a.activity, CATEGORY_AR[a.category], STATUS_AR[a.status], a.notes])
+    for col, width in zip("ABCDEFGHIJ", [18, 24, 30, 16, 14, 26, 22, 16, 14, 40]):
+        ws.column_dimensions[col].width = width
+    buf = io.BytesIO()
+    wb.save(buf)
+    buf.seek(0)
+    return StreamingResponse(buf, media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", headers={"Content-Disposition": "attachment; filename=membership-applications.xlsx"})
 
 
 @api_router.patch("/admin/applications/{aid}")
