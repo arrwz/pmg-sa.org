@@ -1,0 +1,30 @@
+{
+  "summary": "Full re-test of PMG site after single-row header redesign + internal inner-pages + page curtain transitions. Backend POST /api/contact works (200). All 8 nav tabs navigate INTERNALLY (no new tabs, no pmg-sa.org popups). Page curtain overlay shows on route change for every inner page. Volunteer and Jobs forms submit successfully (success toast) and empty submit shows validation toast. Dropdown sub-items navigate correctly to section hashes. Language toggle swaps AR<->EN titles on inner pages. @1440 and @1366 header is truly ONE ROW (h=81px, logo and nav on same row). @1280 nav hides and mobile-menu-btn appears. @390 no horizontal overflow, mobile menu lists all 20 items (8 primary + 12 sub) and navigates. Zero console errors. Admin cleanup of all TEST_ contact_messages completed.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Membership page", "issue": "/membership does not use PageShell and therefore has NO data-testid=\"page-membership-title\" hero (spec lists page-{id}-title for all tabs). Page still works and curtain shows; just missing the standardised hero testid.", "selector": "[data-testid=\"page-membership-title\"]", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [],
+  "action_items": [
+    "(Optional/LOW) Decide if /membership should get a standardised PageShell hero with data-testid=\"page-membership-title\" for consistency with other inner pages."
+  ],
+  "critical_code_review_comments": [
+    "Header.jsx: single-row layout achieved via h-20 + min-[1360px]:block main nav + shrink-0 flanking groups — works perfectly at 1366 and 1440; mobile-menu-btn correctly appears below 1360.",
+    "PageCurtain.jsx: nice implementation using key={pathname}; first-mount suppressed so curtain only shows on route changes.",
+    "InterestForm.jsx: posts to POST /api/contact with proper subject per kind — verified e2e; validation for name/email/notes works.",
+    "NavBar.jsx: dropdown hover + click both wired; stacked AR/EN label pattern consistent.",
+    "No external navigation in Header.go() for the main tab routes — all internal via react-router navigate(). External mailto: still handled correctly."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "100%", "frontend": "97%"},
+  "test_credentials": "admin@pmg-sa.org from /app/memory/test_credentials.md (used only for cleanup).",
+  "seed_data_creation": "Created 3 TEST_ contact_messages during testing (ping, TEST_Volunteer, TEST_Jobs); all deleted via DELETE /api/admin/messages/{id} after test completion.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Header redesign (single row) is now verified working at 1366/1440. All 7 inner routes (/about,/governance,/volunteer,/jobs,/media,/contact,/membership) navigate internally with PageCurtain transition. Volunteer & Jobs forms are wired to POST /api/contact and appear in admin inbox. Only cosmetic gap: /membership lacks the standardised page-membership-title testid.",
+  "rca of the issue": "N/A — no critical issues."
+}
