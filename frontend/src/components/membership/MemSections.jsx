@@ -7,7 +7,7 @@ export const MemHero = ({ m }) => (
     <motion.img initial={{ scale: 1.2, opacity: 0 }} animate={{ scale: 1.05, opacity: 0.75 }} transition={{ duration: 2.4, ease: EASE }} src="/media/gems.jpg" alt="" className="absolute inset-0 h-full w-full object-cover" />
     <div className="absolute inset-0 bg-gradient-to-t from-[#1C0D38] via-[#1C0D38]/50 to-[#1C0D38]/30" />
     <div className="grain absolute inset-0 pointer-events-none" />
-    <div className="relative mx-auto w-full max-w-[1440px] px-6 pb-20 pt-32 lg:px-12 lg:pb-28">
+    <div className="relative mx-auto w-full max-w-[1440px] px-6 pb-20 pt-32 lg:px-12 lg:pb-28 lg:pt-44 min-[1800px]:pt-32">
       <Overline light>{m.over}</Overline>
       <h1 data-testid="membership-title" className="mt-8 font-display text-4xl leading-[1.3] sm:text-5xl lg:text-6xl">
         {m.title.map((line, i) => (

@@ -64,7 +64,7 @@ export default function NewsDetail() {
       <header className="relative flex min-h-[85svh] items-end overflow-hidden bg-[#1C0D38] text-[#FBF8FD]">
         <motion.img key={n.slug} initial={{ scale: 1.15, opacity: 0 }} animate={{ scale: 1, opacity: 0.55 }} transition={{ duration: 2, ease: EASE }} src={n.imgs[0]} alt="" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#1C0D38] via-[#1C0D38]/60 to-[#1C0D38]/40" />
-        <div className="relative mx-auto w-full max-w-[1440px] px-6 pb-16 pt-32 lg:px-12 lg:pb-24">
+        <div className="relative mx-auto w-full max-w-[1440px] px-6 pb-16 pt-32 lg:px-12 lg:pb-24 lg:pt-44 min-[1800px]:pt-32">
           <Link data-testid="news-back-link" to="/" state={{ scrollTo: "news" }} className="link-line inline-flex items-center gap-2 text-xs tracking-[0.2em] uppercase text-[#F3CD6E]"><Back className="h-4 w-4" />{t.back}</Link>
           <p className="mt-10 text-sm tracking-[0.15em] text-[#E9E1F5]">{n.d[lang]}</p>
           <h1 key={`${n.slug}-${lang}`} data-testid="news-detail-title" className="mt-4 max-w-5xl overflow-hidden font-display text-3xl leading-[1.3] sm:text-5xl lg:text-6xl">

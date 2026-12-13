@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform, useMotionValue, useSpring } from "framer-motion";
 import { useLang, scrollToId } from "./lang";
 import { EASE } from "./Reveal";
+import { GemSlides } from "./GemSlides";
 
 const ASSET = "https://customer-assets-cm19k8pv.emergentagent.net/job_jewelry-storefront-1--7gi9dvel/artifacts";
 const SLIDES = [
@@ -23,8 +24,8 @@ export const Hero = () => {
   const fade = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
-  const rx = useSpring(useTransform(my, [-0.5, 0.5], [4, -4]), { stiffness: 60, damping: 20 });
-  const ry = useSpring(useTransform(mx, [-0.5, 0.5], [-5, 5]), { stiffness: 60, damping: 20 });
+  const rx = useSpring(useTransform(my, [-0.5, 0.5], [9, -9]), { stiffness: 50, damping: 18 });
+  const ry = useSpring(useTransform(mx, [-0.5, 0.5], [-12, 12]), { stiffness: 50, damping: 18 });
 
   const onMove = (e) => {
     const r = e.currentTarget.getBoundingClientRect();
@@ -35,14 +36,9 @@ export const Hero = () => {
   return (
     <section id="top" ref={ref} onMouseMove={onMove} data-testid="hero-section" className="relative h-[100svh] min-h-[640px] overflow-hidden bg-[#1C0D38] text-[#FBF8FD]" style={{ perspective: 1200 }}>
       <motion.div style={{ scale, rotateX: rx, rotateY: ry }} className="absolute inset-0">
-        {SLIDES.map((s, i) => (
-          <div key={s.src} className={`absolute inset-0 transition-[opacity,filter] duration-[2200ms] ease-in-out ${i === idx ? "opacity-100 blur-0" : "opacity-0 blur-md"}`}>
-            <img src={s.poster} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-125 object-cover opacity-70 blur-3xl" />
-            <video src={s.src} poster={s.poster} autoPlay muted loop playsInline preload="auto" aria-label={s.label} data-testid={`hero-video-${i}`} className={`hero-gem relative mx-auto h-full w-full object-cover md:w-auto md:max-w-none ${i === idx ? "kenburns" : ""}`} />
-          </div>
-        ))}
+        <GemSlides slides={SLIDES} idx={idx} />
       </motion.div>
-      <div className="absolute inset-0 bg-[#1C0D38]/25" />
+      <div className="absolute inset-0 bg-[#1C0D38]/15" />
       <div className="absolute inset-0 bg-gradient-to-t from-[#1C0D38] via-transparent to-[#1C0D38]/50" />
       <div className="absolute inset-0 spotlight pointer-events-none" />
       <div className="grain absolute inset-0 pointer-events-none" />
