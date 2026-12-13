@@ -1,46 +1,43 @@
 import { Home, Lightbulb, AlignJustify, UsersRound, Handshake, SquarePen, Mic, Phone } from "lucide-react";
 
-const OFFICIAL = "https://www.pmg-sa.org/";
-
 export const NAV = [
-  { id: "top", ar: "الرئيسية", en: "Home", icon: Home, to: "top" },
+  { id: "top", ar: "الرئيسية", en: "Home", icon: Home, to: "/" },
   {
-    id: "about", ar: "عن الجمعية", en: "About Us", icon: Lightbulb,
+    id: "about", ar: "عن الجمعية", en: "About Us", icon: Lightbulb, to: "/about",
     items: [
-      { id: "who", ar: "من نحن", en: "Who We Are", to: "about" },
-      { id: "creations", ar: "المقتنيات", en: "Creations", to: "creations" },
-      { id: "designers", ar: "المصممون والحرفيون", en: "Designers & Artisans", to: "designers" },
-      { id: "partners", ar: "شركاء النجاح", en: "Success Partners", to: "partners" },
+      { id: "who", ar: "من نحن", en: "Who We Are", to: "/about#about" },
+      { id: "creations", ar: "المقتنيات", en: "Creations", to: "/about#creations" },
+      { id: "designers", ar: "المصممون والحرفيون", en: "Designers & Artisans", to: "/about#designers" },
+      { id: "partners", ar: "شركاء النجاح", en: "Success Partners", to: "/about#partners" },
     ],
   },
   {
-    id: "governance", ar: "الحوكمة", en: "Governance", icon: AlignJustify,
+    id: "governance", ar: "الحوكمة", en: "Governance", icon: AlignJustify, to: "/governance",
     items: [
-      { id: "board", ar: "مجلس الإدارة", en: "Board of Directors", to: OFFICIAL },
-      { id: "policies", ar: "اللوائح والسياسات", en: "Regulations & Policies", to: OFFICIAL },
-      { id: "reports", ar: "التقارير", en: "Reports", to: OFFICIAL },
+      { id: "board", ar: "مجلس الإدارة", en: "Board of Directors", to: "/governance#board" },
+      { id: "policies", ar: "اللوائح والسياسات", en: "Regulations & Policies", to: "/governance#policies" },
+      { id: "reports", ar: "التقارير", en: "Reports", to: "/governance#reports" },
     ],
   },
   { id: "membership", ar: "العضويات", en: "Memberships", icon: UsersRound, to: "/membership" },
   {
-    id: "volunteer", ar: "التطوع", en: "Volunteering", icon: Handshake,
+    id: "volunteer", ar: "التطوع", en: "Volunteering", icon: Handshake, to: "/volunteer",
     items: [
-      { id: "opportunities", ar: "فرص التطوع", en: "Opportunities", to: OFFICIAL },
-      { id: "register", ar: "سجّل متطوعاً", en: "Register as Volunteer", to: OFFICIAL },
+      { id: "opportunities", ar: "فرص التطوع", en: "Opportunities", to: "/volunteer#opportunities" },
+      { id: "register", ar: "سجّل متطوعاً", en: "Register as Volunteer", to: "/volunteer#volunteer-form" },
     ],
   },
-  { id: "jobs", ar: "التوظيف", en: "Employment", icon: SquarePen, to: OFFICIAL },
+  { id: "jobs", ar: "التوظيف", en: "Employment", icon: SquarePen, to: "/jobs" },
   {
-    id: "media", ar: "المركز الإعلامي", en: "Media Center", icon: Mic,
+    id: "media", ar: "المركز الإعلامي", en: "Media Center", icon: Mic, to: "/media",
     items: [
-      { id: "news", ar: "آخر الأخبار", en: "Latest News", to: "news" },
-      { id: "allnews", ar: "كافة الأخبار", en: "All News", to: "https://www.pmg-sa.org/news/" },
+      { id: "news", ar: "آخر الأخبار", en: "Latest News", to: "/media#news" },
     ],
   },
   {
-    id: "contact", ar: "اتصل بنا", en: "Contact Us", icon: Phone,
+    id: "contact", ar: "اتصل بنا", en: "Contact Us", icon: Phone, to: "/contact",
     items: [
-      { id: "message", ar: "راسلنا", en: "Send a Message", to: "contact" },
+      { id: "message", ar: "راسلنا", en: "Send a Message", to: "/contact#contact" },
       { id: "email", ar: "البريد الإلكتروني", en: "Email", to: "mailto:info@pmg-sa.org" },
     ],
   },

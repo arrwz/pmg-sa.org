@@ -20,6 +20,8 @@ import AdminLogin from "./components/admin/AdminLogin";
 import AdminInbox from "./components/admin/AdminInbox";
 import Membership from "./components/membership/Membership";
 import MemberCard from "./components/membership/MemberCard";
+import { PageCurtain } from "./components/pages/PageCurtain";
+import { AboutPage, GovernancePage, VolunteerPage, JobsPage, MediaPage, ContactPage } from "./components/pages/InnerPages";
 import Verify from "./components/membership/Verify";
 
 const Home = () => {
@@ -77,9 +79,16 @@ function App() {
       <div className={`site ${lang === "ar" ? "is-ar" : "is-en"}`}>
         <BrowserRouter>
           <ScrollTop />
+          <PageCurtain />
           <Header />
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/governance" element={<GovernancePage />} />
+            <Route path="/volunteer" element={<VolunteerPage />} />
+            <Route path="/jobs" element={<JobsPage />} />
+            <Route path="/media" element={<MediaPage />} />
+            <Route path="/contact" element={<ContactPage />} />
             <Route path="/news/:slug" element={<NewsDetail />} />
             <Route path="/membership" element={<Membership />} />
             <Route path="/card/:token" element={<MemberCard />} />

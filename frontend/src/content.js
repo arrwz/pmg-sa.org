@@ -1,6 +1,6 @@
 import DETAILS from "./newsDetails.json";
 
-export const EXTERNAL = { governance: "https://www.pmg-sa.org/", volunteer: "https://www.pmg-sa.org/", jobs: "https://www.pmg-sa.org/" };
+export const EXTERNAL = { about: "/about", governance: "/governance", volunteer: "/volunteer", jobs: "/jobs", news: "/media", contact: "/contact", membership: "/membership" };
 
 export const NEWS_URL = "https://www.pmg-sa.org/news/";
 export const PARTNERS_URL = "https://www.pmg-sa.org/partners/";

@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { ArrowUpLeft, ArrowUpRight } from "lucide-react";
 import { useLang } from "./lang";
 import { Reveal, Overline } from "./Reveal";
@@ -22,6 +22,7 @@ const Row = ({ n, i, lang, Arrow }) => (
 
 export const News = () => {
   const { t, lang } = useLang();
+  const onMedia = useLocation().pathname === "/media";
   const Arrow = lang === "ar" ? ArrowUpLeft : ArrowUpRight;
   return (
     <section id="news" data-testid="news-section" className="bg-[#FBF8FD] py-24 lg:py-36">
@@ -31,7 +32,7 @@ export const News = () => {
             <Reveal><Overline>{t.newsOver}</Overline></Reveal>
             <Reveal delay={0.1}><h2 className="mt-6 font-display text-4xl text-[#3D2178] lg:text-6xl">{t.newsTitle}</h2></Reveal>
           </div>
-          <Reveal delay={0.2}><a data-testid="news-view-all" href={NEWS_URL} target="_blank" rel="noreferrer" className="link-line text-sm tracking-[0.2em] uppercase text-[#3D2178]">{t.allNews}</a></Reveal>
+          <Reveal delay={0.2}>{onMedia ? <a data-testid="news-view-all" href={NEWS_URL} target="_blank" rel="noreferrer" className="link-line text-sm tracking-[0.2em] uppercase text-[#3D2178]">{t.allNews}</a> : <Link data-testid="news-view-all" to="/media" className="link-line text-sm tracking-[0.2em] uppercase text-[#3D2178]">{t.allNews}</Link>}</Reveal>
         </div>
         <div className="border-t border-[#3D2178]/15">
           {NEWS.map((n, i) => <Row key={n.en} n={n} i={i} lang={lang} Arrow={Arrow} />)}

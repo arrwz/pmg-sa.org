@@ -3,10 +3,11 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpLeft, ArrowUpRight } from "lucide-react";
 import { useLang } from "./lang";
 import { Reveal, Overline } from "./Reveal";
-import { ABOUT_URL } from "../../content";
+import { Link, useLocation } from "react-router-dom";
 
 export const About = () => {
   const { t, lang } = useLang();
+  const { pathname } = useLocation();
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"]);
@@ -35,7 +36,7 @@ export const About = () => {
             ))}
           </div>
           <Reveal delay={0.2}>
-            <a data-testid="about-read-more" href={ABOUT_URL} target="_blank" rel="noreferrer" className="link-line mt-12 inline-flex items-center gap-3 text-sm tracking-[0.2em] uppercase text-[#3D2178]">{t.aboutLink}<Arrow className="h-4 w-4" /></a>
+            {pathname !== "/about" && <Link data-testid="about-read-more" to="/about" className="link-line mt-12 inline-flex items-center gap-3 text-sm tracking-[0.2em] uppercase text-[#3D2178]">{t.aboutLink}<Arrow className="h-4 w-4" /></Link>}
           </Reveal>
         </div>
       </div>
