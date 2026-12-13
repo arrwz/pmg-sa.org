@@ -18,9 +18,9 @@ export const About = () => {
       <div className="mx-auto grid max-w-[1440px] gap-16 px-6 lg:grid-cols-12 lg:gap-20 lg:px-12">
         <Reveal className="lg:col-span-5">
           <div className="arch relative aspect-[3/4] w-full overflow-hidden bg-[#F1EAF9]">
-            <motion.img style={{ y, scale: 1.18 }} src="/media/necklace.jpg" alt="Emerald necklace" className="h-full w-full object-cover" />
+            <motion.img style={{ y, scale: 1.06 }} src="https://customer-assets-cm19k8pv.emergentagent.net/job_jewelry-storefront-1--7gi9dvel/artifacts/be6264e64efac17b_Gemini_Generated_Image_jbysv4jbysv4jbys.jpeg" alt="Diamond growth" className="h-full w-full object-cover object-[35%_center]" />
           </div>
-          <p className="mt-4 text-xs tracking-[0.25em] uppercase text-[#5E5472]">{lang === "ar" ? "عقد الزمرد والألماس" : "Emerald & diamond collar"}</p>
+          <p className="mt-4 text-xs tracking-[0.25em] uppercase text-[#5E5472]">{lang === "ar" ? "قطاع يتألق نموّاً" : "A sector on the rise"}</p>
         </Reveal>
         <div className="lg:col-span-7 lg:pt-16">
           <Reveal><Overline>{t.aboutOver}</Overline></Reveal>
