@@ -14,7 +14,7 @@ const NavItem = ({ item, go }) => {
   return (
     <div className="relative" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
       <button data-testid={`nav-link-${item.id}`} onClick={() => (has ? setOpen((o) => !o) : go(item.to))} aria-expanded={has ? open : undefined}
-        className="group flex items-center gap-2 py-2 text-[14px] text-white transition-colors duration-300 hover:text-[#F2C661]">
+        className="group flex items-center gap-2 py-2 text-[14px] text-white transition-colors duration-300 hover:text-[#F2C661] min-[1800px]:text-[13px]">
         <Icon className="h-[18px] w-[18px] stroke-[1.6]" />
         <Label item={item} />
         {has && <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${open ? "rotate-180" : ""}`} />}
@@ -35,7 +35,7 @@ const NavItem = ({ item, go }) => {
 };
 
 export const NavBar = ({ go }) => (
-  <nav data-testid="main-nav" className="hidden lg:flex flex-wrap items-center justify-center gap-x-8 gap-y-1">
+  <nav data-testid="main-nav" className="hidden lg:flex flex-wrap items-center justify-center gap-x-8 gap-y-1 min-[1800px]:gap-x-5">
     {NAV.map((item) => <NavItem key={item.id} item={item} go={go} />)}
   </nav>
 );

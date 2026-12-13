@@ -1,0 +1,31 @@
+{
+  "summary": "Frontend-only Playwright testing of PMG site: top header navigation (desktop 1440/1800/1920 & mobile 390), dropdowns, cross-page scroll behaviour, hero videos, language toggle, console errors, and /membership page. All 8 nav items render with icons + bilingual Arabic/English white labels. All data-testid selectors (main-nav, nav-link-*, nav-dropdown-*, nav-sub-*, mobile-menu*, hero-video-*, hero-dot-*, hero-title, header-login-btn, language-toggle-btn) are present and functional. Hero videos emerald.mp4 and diamond.mp4 both reach readyState=4 and no tiara video is present. Dropdown sub-items scroll correctly (nav-sub-who -> #about, nav-sub-news scrolls to news from /membership back to home). Mobile menu opens all 8 items with sub-items, mobile-nav-sub-news closes menu and scrolls. Language toggle works (EN appears, nav remains bilingual). Zero console errors. ONE SPEC DEVIATION: at 1920px and 1800px the main-nav row wraps to a second row (nav y=86, logo y=0) instead of sitting on the same row as the logo as required by the spec ('at >=1800px nav is on same row as logo'). Visually acceptable (header is 2-row, 211px tall at 1920) but technically fails the stated requirement.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Header/NavBar", "issue": "At viewports >=1800px the nav does not sit on the same row as the logo; it stays on a second row (logo y=0, nav y=86, header height=211 @1920). The min-[1800px]:order-2 min-[1800px]:basis-auto classes apply, but the 8 bilingual nav items + logo + header actions still exceed available width so flex-wrap pushes nav to its own row. Needs tighter gap, smaller font/icon, or wider breakpoint content strategy to actually fit on one row.", "selector": "[data-testid=\"main-nav\"]", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Header 1920px", "issues": ["Header occupies 211px (two rows) which is a lot of vertical real estate; consider a more compact layout or reducing label verbosity so 8 items + logo + actions can fit on a single row at ultrawide widths as the spec requests."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Decide: either (a) adjust NavBar styling (tighter gap-x, smaller text, or hide EN label on wide breakpoints) so the nav genuinely fits on the same row as the logo at >=1800px, or (b) relax the requirement — currently it is not met."
+  ],
+  "critical_code_review_comments": [
+    "Header.jsx uses order/basis utilities to attempt single-row layout at 1800px+, but no actual width budget check — labels like 'المركز الإعلامي Media Center' plus icons exceed room even at 1920px.",
+    "navData.js correctly uses OFFICIAL external URL for governance/volunteer/jobs; Header.go() opens them in new tab via window.open — works as expected.",
+    "GemSlides crossfade (2.4s with blur/brightness) looks good; emerald->diamond switch every 9s works.",
+    "No accessibility concern on nav text contrast (white on dark #1C0D38) — passes.",
+    "mobile-nav-top button has no 'to' so clicking Home item in mobile does nothing (onClick only fires if item.to is truthy — 'top' is truthy so it does fire go('top')). Actually works — fine."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "n/a", "frontend": "95%"},
+  "test_credentials": "n/a (no auth required for this test)",
+  "seed_data_creation": "none",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "All 8 nav items + data-testids verified across 390/1440/1800/1920 viewports. Hero videos both load. Only outstanding issue is the single-row-at-1800px requirement that is not met due to content width. No backend testing performed (frontend-only per request)."
+}

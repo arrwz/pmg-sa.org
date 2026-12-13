@@ -35,7 +35,7 @@ export const Header = () => {
         <button data-testid="nav-logo" onClick={() => go("top")} className="order-1 flex h-20 items-center gap-3">
           <img src="/media/pmg-widelogow.png" alt={t.name} className="h-8 w-auto sm:h-11" />
         </button>
-        <div data-testid="nav-bar-row" className="order-3 hidden basis-full border-t border-white/10 py-1.5 lg:block min-[1800px]:order-2 min-[1800px]:basis-auto min-[1800px]:border-0"><NavBar go={go} /></div>
+        <div data-testid="nav-bar-row" className="order-3 hidden basis-full border-t border-white/10 py-1.5 lg:block min-[1800px]:order-2 min-[1800px]:min-w-0 min-[1800px]:flex-1 min-[1800px]:basis-0 min-[1800px]:border-0 min-[1800px]:px-6"><NavBar go={go} /></div>
         <div className="order-2 flex h-20 items-center gap-4 min-[1800px]:order-3">
           <button data-testid="header-login-btn" onClick={() => { setOpen(false); navigate("/admin"); }} aria-label={t.mem.login} title={t.mem.login} className="transition-colors duration-500 hover:text-[#E0A526]"><UserRound className="h-5 w-5" /></button>
           <button data-testid="language-toggle-btn" onClick={toggle} className="border border-[#E0A526] px-4 py-1.5 text-xs tracking-[0.2em] transition-colors duration-500 hover:bg-[#E0A526] hover:border-[#E0A526] hover:text-[#1C0D38]">{t.switchTo}</button>
