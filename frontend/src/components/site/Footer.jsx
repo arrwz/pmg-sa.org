@@ -1,11 +1,12 @@
 import { useLocation, useNavigate } from "react-router-dom";
 import { useLang, scrollToId } from "./lang";
+import { EXTERNAL } from "../../content";
 
 export const Footer = () => {
   const { t } = useLang();
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  const go = (id) => (id === "membership" ? navigate("/membership") : pathname !== "/" ? navigate("/", { state: { scrollTo: id } }) : scrollToId(id));
+  const go = (id) => (EXTERNAL[id] ? window.open(EXTERNAL[id], "_blank", "noopener") : id === "membership" ? navigate("/membership") : pathname !== "/" ? navigate("/", { state: { scrollTo: id } }) : scrollToId(id));
   return (
     <footer data-testid="site-footer" className="bg-[#1C0D38] pt-24 pb-10 text-[#FBF8FD]">
       <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
@@ -24,6 +25,7 @@ export const Footer = () => {
         <div className="mt-10 flex flex-col justify-between gap-3 text-xs tracking-[0.15em] text-[#BBADD6] sm:flex-row">
           <span>© {new Date().getFullYear()} {t.name}</span>
           <span>{t.rights}</span>
+          <button data-testid="footer-admin-login" onClick={() => navigate("/admin")} className="link-line text-[#F3CD6E]">{t.mem.login}</button>
         </div>
       </div>
     </footer>

@@ -43,6 +43,10 @@ const Card = ({ c, m, cardRef }) => {
                 <p className="text-[10px] text-[#BBADD6]">{m.cardSince}</p>
                 <p dir="ltr" className="mt-1 text-sm sm:text-base">{c.member_since}</p>
               </div>
+              <div className="flex flex-col items-center">
+                <img data-testid="member-card-qr" src={`${API}/cards/${c.token}/qr.png`} alt="QR" className="h-14 w-14 rounded bg-white p-0.5 sm:h-20 sm:w-20" />
+                <p className="mt-1 text-[8px] text-[#BBADD6] sm:text-[10px]">{m.scan}</p>
+              </div>
             </div>
           </div>
         </div>
@@ -59,7 +63,7 @@ export default function MemberCard() {
   const cardRef = useRef(null);
 
   useEffect(() => {
-    axios.get(`${API}/cards/${token}`).then(({ data }) => setC(data)).catch(() => setC(null));
+    axios.get(`${API}/cards/${token}`).then(({ data }) => setC({ ...data, token })).catch(() => setC(null));
   }, [token]);
 
   const download = async () => {

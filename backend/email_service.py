@@ -160,7 +160,9 @@ def card_html(card: dict) -> str:
         '<tr><td style="padding:22px 26px 24px"><table role="presentation" width="100%"><tr>'
         f'<td style="color:#BBADD6;font-size:10px">رقم العضوية<br><span dir="ltr" style="color:#F3CD6E;font-size:17px;font-weight:bold;letter-spacing:2px">{escape(card["member_no"])}</span></td>'
         f'<td style="color:#BBADD6;font-size:10px;text-align:left">عضو منذ<br><span style="color:#ffffff;font-size:15px">{escape(card["since"])}</span></td>'
-        '</tr></table></td></tr></table>'
+        '</tr></table></td></tr>'
+        + (f'<tr><td style="padding:0 26px 22px" align="left"><img src="{escape(card["qr"])}" alt="QR" width="84" height="84" style="display:block;border:4px solid #ffffff;border-radius:6px"><p style="margin:6px 0 0;color:#BBADD6;font-size:10px">امسح للتحقق من العضوية</p></td></tr>' if card.get("qr") else "")
+        + '</table>'
         f'{link}</td></tr></table>'
     )
 

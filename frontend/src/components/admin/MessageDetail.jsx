@@ -35,7 +35,7 @@ export const MessageDetail = ({ m, a, onUpdate, onDelete }) => {
       <div className="mt-4 flex flex-wrap gap-3">
         <button data-testid="admin-send-reply-btn" disabled={!reply.trim()} onClick={sendReply} className="inline-flex items-center gap-2 bg-[#3D2178] px-6 py-3 text-sm text-white transition-colors hover:bg-[#2A1550] disabled:opacity-40"><Mail className="h-4 w-4" />{a.sendReply}</button>
         {m.status === "new" && <button data-testid="admin-mark-read-btn" onClick={() => onUpdate(m.id, { status: "read" })} className="inline-flex items-center gap-2 border border-[#3D2178]/30 px-6 py-3 text-sm text-[#3D2178] hover:bg-[#F1EAF9]"><Check className="h-4 w-4" />{a.markRead}</button>}
-        <button data-testid="admin-delete-btn" onClick={() => onDelete(m.id)} className="inline-flex items-center gap-2 px-4 py-3 text-sm text-[#B42318] hover:bg-red-50"><Trash2 className="h-4 w-4" />{a.del}</button>
+        {onDelete && <button data-testid="admin-delete-btn" onClick={() => onDelete(m.id)} className="inline-flex items-center gap-2 px-4 py-3 text-sm text-[#B42318] hover:bg-red-50"><Trash2 className="h-4 w-4" />{a.del}</button>}
       </div>
     </div>
   );

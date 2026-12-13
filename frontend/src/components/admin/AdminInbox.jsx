@@ -7,6 +7,7 @@ import { http } from "./api";
 import { MessageDetail } from "./MessageDetail";
 import { Applications } from "./Applications";
 import { Stats } from "./Stats";
+import { Users } from "./Users";
 
 const BADGE = { new: "bg-[#E0A526] text-[#1C0D38]", read: "bg-[#F1EAF9] text-[#3D2178]", replied: "bg-[#3D2178] text-white" };
 
@@ -20,6 +21,9 @@ export default function AdminInbox() {
   const [tab, setTab] = useState("messages");
   const [statsKey, setStatsKey] = useState(0);
   const bump = useCallback(() => setStatsKey((k) => k + 1), []);
+  const [me, setMe] = useState(null);
+  useEffect(() => { http.get("/auth/me").then(({ data }) => setMe(data)).catch(() => {}); }, []);
+  const isAdmin = me?.role === "admin";
   const toLogin = useCallback(() => navigate("/admin/login"), [navigate]);
 
   const load = useCallback(async () => {
@@ -59,13 +63,16 @@ export default function AdminInbox() {
         </div>
         <Stats a={a} refreshKey={`${statsKey}-${items?.length}-${(items || []).filter((m) => m.status === "new").length}`} />
         <div className="mx-auto mt-8 flex max-w-[1440px] gap-6">
-          {["messages", "applications"].map((k) => (
+          {["messages", "applications", ...(isAdmin ? ["users"] : [])].map((k) => (
             <button key={k} data-testid={`admin-tab-${k}`} onClick={() => setTab(k)} className={`border-b-2 pb-2 text-sm transition-colors ${tab === k ? "border-[#E0A526] text-[#FBF8FD]" : "border-transparent text-[#BBADD6]"}`}>{a[k]}</button>
           ))}
         </div>
+        {me && !isAdmin && <p data-testid="admin-staff-note" className="mx-auto mt-4 max-w-[1440px] text-xs text-[#F3CD6E]">{a.staffNote}</p>}
       </div>
-      {tab === "applications" ? (
-        <div className="mx-auto max-w-[1440px] px-6 py-8 lg:px-12"><Applications a={a} cats={t.mem.cats} onAuthFail={toLogin} onChange={bump} /></div>
+      {tab === "users" && isAdmin ? (
+        <div className="mx-auto max-w-[1440px] px-6 py-8 lg:px-12"><Users a={a} me={me} /></div>
+      ) : tab === "applications" ? (
+        <div className="mx-auto max-w-[1440px] px-6 py-8 lg:px-12"><Applications a={a} cats={t.mem.cats} onAuthFail={toLogin} onChange={bump} isAdmin={isAdmin} /></div>
       ) : (
       <div className="mx-auto max-w-[1440px] px-6 py-8 lg:px-12">
         <div className="mb-6 flex flex-wrap gap-2">
@@ -90,7 +97,7 @@ export default function AdminInbox() {
               </li>
             ))}
           </ul>
-          <MessageDetail m={current} a={a} onUpdate={update} onDelete={remove} />
+          <MessageDetail m={current} a={a} onUpdate={update} onDelete={isAdmin ? remove : null} />
         </div>
       </div>
       )}

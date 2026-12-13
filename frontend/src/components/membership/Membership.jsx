@@ -4,19 +4,9 @@ import { toast } from "sonner";
 import { useLang } from "../site/lang";
 import { Reveal, Overline } from "../site/Reveal";
 import { MemHero, MemCategories } from "./MemSections";
+import { MemFields, EMPTY, validate } from "./MemFields";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
-const EMPTY = { name: "", email: "", phone: "", city: "", organization: "", activity: "", notes: "" };
-
-const Field = ({ id, label, value, onChange, type = "text", area, full }) => {
-  const Tag = area ? "textarea" : "input";
-  return (
-    <label className={`block ${full ? "sm:col-span-2" : ""}`}>
-      <span className="text-xs tracking-[0.2em] uppercase text-[#D2C6E6]">{label}</span>
-      <Tag data-testid={`membership-input-${id}`} type={type} rows={area ? 3 : undefined} value={value} onChange={(e) => onChange(id, e.target.value)} className="mt-3 w-full resize-none border-0 border-b border-[#F3CD6E]/40 bg-transparent pb-3 text-lg text-[#FBF8FD] outline-none transition-colors duration-500 focus:border-[#E0A526]" />
-    </label>
-  );
-};
 
 export default function Membership() {
   const { t } = useLang();
@@ -24,7 +14,8 @@ export default function Membership() {
   const [cat, setCat] = useState("regular");
   const [form, setForm] = useState(EMPTY);
   const [busy, setBusy] = useState(false);
-  const set = (k, v) => setForm((f) => ({ ...f, [k]: v }));
+  const [errs, setErrs] = useState({});
+  const set = (k, v) => { setForm((f) => ({ ...f, [k]: v })); setErrs((e) => ({ ...e, [k]: false })); };
 
   const apply = (id) => {
     setCat(id);
@@ -35,13 +26,17 @@ export default function Membership() {
 
   const submit = async (e) => {
     e.preventDefault();
-    if (!form.name.trim() || !form.email.trim() || !form.phone.trim()) { toast.error(m.req); return; }
+    const found = validate(form);
+    setErrs(found);
+    if (Object.keys(found).length) { toast.error(m.req); return; }
     setBusy(true);
     try {
-      await axios.post(`${API}/membership`, { ...form, category: cat });
+      await axios.post(`${API}/membership`, { ...form, phone: form.phone.replace(/\s/g, ""), category: cat });
       toast.success(m.ok);
       setForm(EMPTY);
-    } catch {
+    } catch (err) {
+      const d = err.response?.data?.detail;
+      if (Array.isArray(d)) setErrs(Object.fromEntries(d.map((x) => [x?.loc?.[1], true])));
       toast.error(m.err);
     } finally {
       setBusy(false);
@@ -69,10 +64,7 @@ export default function Membership() {
                   ))}
                 </div>
               </div>
-              {["name", "email", "phone", "city", "organization", "activity"].map((k) => (
-                <Field key={k} id={k} type={k === "email" ? "email" : "text"} label={m.f[k]} value={form[k]} onChange={set} />
-              ))}
-              <Field id="notes" area full label={m.f.notes} value={form.notes} onChange={set} />
+              <MemFields f={m.f} form={form} set={set} errs={errs} />
               <button data-testid="membership-submit-btn" disabled={busy} className="btn-gold justify-self-start disabled:opacity-60">{busy ? m.f.sending : m.f.send}</button>
             </form>
           </Reveal>
