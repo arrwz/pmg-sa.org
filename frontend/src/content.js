@@ -54,6 +54,14 @@ export const METALS = [
       en: ["Emerald colours range from a glassy green known as VITREOUS, whether deeply or lightly saturated, to a graduated grassy green known as RESINOUS.", "Emerald is a brittle stone that is easily affected by heat, which can sometimes cause it to crack and break."],
     },
   },
+  {
+    key: "diamond", img: `${UP}/9fa7ef0ee9215f43_watermarked_img_6461082308883900934.webp`, ar: "الألماس", en: "Diamond",
+    t: {
+      ar: ["أخذ الألماس وضعه الطبيعي ومكانته الرفيعة على سائر الأحجار الكريمة، وزُيّنت به قطع المجوهرات من تيجان وعقود زوجات البلاط الملكي وغيرها في أوروبا خاصة ومختلف البلاد عامة، وأصبح رمزاً للفرح والرفاهية والذكريات الجميلة والمناسبات السعيدة.", "يتكوّن الألماس عبر ملايين السنين من الكربون النقي، وهو عنصر لا فلزي ثنائي الشكل."],
+      en: ["Diamond has earned its natural standing and lofty place above all other gemstones. It has adorned tiaras and necklaces of royal court consorts in Europe in particular and across many lands, becoming a symbol of joy, luxury, cherished memories and happy occasions.", "Diamond forms over millions of years from pure carbon, a non-metallic dimorphic element."],
+    },
+  },
+
 ];
 
 export const DESIGNS = [

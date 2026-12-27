@@ -9,6 +9,7 @@ export const NAV = [
       { id: "creations", ar: "المقتنيات", en: "Creations", to: "/about#creations" },
       { id: "designers", ar: "المصممون والحرفيون", en: "Designers & Artisans", to: "/about#designers" },
       { id: "partners", ar: "شركاء النجاح", en: "Success Partners", to: "/about#partners" },
+      { id: "magazine", ar: "مجلة الجمعية", en: "Magazine", to: "/magazine" },
     ],
   },
   {

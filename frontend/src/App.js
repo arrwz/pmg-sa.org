@@ -22,6 +22,7 @@ import Membership from "./components/membership/Membership";
 import MemberCard from "./components/membership/MemberCard";
 import { PageCurtain } from "./components/pages/PageCurtain";
 import { AboutPage, GovernancePage, VolunteerPage, JobsPage, MediaPage, ContactPage } from "./components/pages/InnerPages";
+import MagazinePage from "./components/pages/Magazine";
 import Verify from "./components/membership/Verify";
 
 const Home = () => {
@@ -88,6 +89,7 @@ function App() {
             <Route path="/volunteer" element={<VolunteerPage />} />
             <Route path="/jobs" element={<JobsPage />} />
             <Route path="/media" element={<MediaPage />} />
+            <Route path="/magazine" element={<MagazinePage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/news/:slug" element={<NewsDetail />} />
             <Route path="/membership" element={<Membership />} />
