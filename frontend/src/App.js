@@ -37,8 +37,8 @@ const Home = () => {
       <Hero />
       <Marquee />
       <About />
-      <Creations />
       <News />
+      <Creations />
       <Designers />
       <Partners />
       <Contact />

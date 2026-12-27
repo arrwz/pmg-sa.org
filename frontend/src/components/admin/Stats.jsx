@@ -16,12 +16,12 @@ export const Stats = ({ a, refreshKey }) => {
   }, [refreshKey]);
 
   return (
-    <div data-testid="admin-stats" className="mx-auto mt-10 grid max-w-[1440px] grid-cols-2 gap-px bg-[#E0A526]/25 lg:grid-cols-4">
+    <div data-testid="admin-stats" className="mx-auto mt-10 grid max-w-[1440px] grid-cols-2 gap-px bg-[#C9A34A]/25 lg:grid-cols-4">
       {CARDS.map(([k, Icon]) => (
-        <div key={k} data-testid={`admin-stat-${k}`} className="bg-[#1C0D38] p-5 lg:p-7">
-          <Icon className="h-5 w-5 text-[#E0A526]" />
-          <p className="mt-4 font-display text-4xl text-[#FBF8FD] lg:text-5xl">{s?.[k] ?? "—"}</p>
-          <p className="mt-2 text-xs text-[#D2C6E6] lg:text-sm">{a.stats[k]}</p>
+        <div key={k} data-testid={`admin-stat-${k}`} className="bg-[#211037] p-5 lg:p-7">
+          <Icon className="h-5 w-5 text-[#C9A34A]" />
+          <p className="mt-4 font-display text-4xl text-[#F5F0E9] lg:text-5xl">{s?.[k] ?? "—"}</p>
+          <p className="mt-2 text-xs text-[#F5F0E9]/80 lg:text-sm">{a.stats[k]}</p>
         </div>
       ))}
     </div>

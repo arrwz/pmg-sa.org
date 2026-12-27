@@ -15,7 +15,7 @@ export const Reveal = ({ children, delay = 0, y = 32, className = "" }) => (
 );
 
 export const Overline = ({ children, light = false }) => (
-  <div className={`flex items-center gap-4 text-xs tracking-[0.3em] uppercase ${light ? "text-[#F3CD6E]" : "text-[#94650A]"}`}>
+  <div className={`flex items-center gap-4 text-xs tracking-[0.3em] uppercase ${light ? "text-[#C9A34A]" : "text-[#35204F]"}`}>
     <span className="h-px w-10 bg-current opacity-70" />
     <span>{children}</span>
   </div>

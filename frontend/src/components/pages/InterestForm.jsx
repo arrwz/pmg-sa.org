@@ -11,9 +11,9 @@ const Input = ({ id, kind, label, value, onChange, area }) => {
   const Tag = area ? "textarea" : "input";
   return (
     <label className="block">
-      <span className="text-xs tracking-[0.2em] text-[#D2C6E6]">{label}</span>
+      <span className="text-xs tracking-[0.2em] text-[#F5F0E9]/80">{label}</span>
       <Tag data-testid={`${kind}-input-${id}`} type={id === "email" ? "email" : "text"} rows={area ? 4 : undefined} value={value} onChange={(e) => onChange(id, e.target.value)}
-        className="mt-3 w-full resize-none border-0 border-b border-[#F3CD6E]/40 bg-transparent pb-3 text-lg text-white outline-none transition-colors duration-500 focus:border-[#E0A526]" />
+        className="mt-3 w-full resize-none border-0 border-b border-[#C9A34A]/40 bg-transparent pb-3 text-lg text-white outline-none transition-colors duration-500 focus:border-[#C9A34A]" />
     </label>
   );
 };
@@ -42,10 +42,10 @@ export const InterestForm = ({ kind, title, subject }) => {
   };
 
   return (
-    <section id={`${kind}-form`} className="bg-[#3D2178] py-20 text-white lg:py-28">
+    <section id={`${kind}-form`} className="bg-[#35204F] py-20 text-white lg:py-28">
       <div className="mx-auto max-w-[1100px] px-6 lg:px-12">
         <h2 className="font-display text-3xl lg:text-5xl">{title}</h2>
-        <span className="mt-5 block h-px w-24 bg-[#E0A526]" />
+        <span className="mt-5 block h-px w-24 bg-[#C9A34A]" />
         <form data-testid={`${kind}-form`} onSubmit={submit} className="mt-12 grid gap-10 sm:grid-cols-2">
           {["name", "email", "phone", "city", "field", "link"].map((k) => <Input key={k} id={k} kind={kind} label={f[k]} value={form[k]} onChange={set} />)}
           <div className="sm:col-span-2"><Input id="notes" kind={kind} area label={f.notes} value={form.notes} onChange={set} /></div>

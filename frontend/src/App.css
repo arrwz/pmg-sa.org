@@ -1,14 +1,12 @@
-@font-face {
-  font-family: "DIN Next Arabic";
-  src: url("https://customer-assets-cm19k8pv.emergentagent.net/job_jewelry-storefront-1--7gi9dvel/artifacts/975cee96b0eb9fea_ArbFONTS-DINNextLTArabic-Bold-3.ttf") format("truetype");
-  font-weight: 100 900;
-  font-display: swap;
-}
-.site { background: #FBF8FD; color: #1A1226; }
-.is-ar { font-family: "DIN Next Arabic", "Tajawal", sans-serif; }
-.is-en { font-family: "Jost", sans-serif; }
-.is-ar .font-display { font-family: "DIN Next Arabic", sans-serif; font-weight: 700; }
-.is-en .font-display { font-family: "Cormorant Garamond", serif; font-weight: 400; }
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap");
+.site { background: #F5F0E9; color: #211037; }
+.is-ar { font-family: "IBM Plex Sans Arabic", "Montserrat", sans-serif; }
+.is-en { font-family: "Montserrat", sans-serif; }
+.font-en { font-family: "Montserrat", sans-serif; }
+.font-display { font-weight: 600; letter-spacing: -0.005em; }
+.is-ar .font-display { font-family: "IBM Plex Sans Arabic", sans-serif; font-weight: 700; line-height: 1.35; }
+.is-en .font-display { font-family: "Montserrat", sans-serif; font-weight: 600; line-height: 1.2; }
+.is-ar p { line-height: 1.95; }
 
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
@@ -23,14 +21,14 @@ html.lenis, html.lenis body { height: auto; }
 .link-line:hover::after { transform: scaleX(1); }
 
 .btn-gold, .btn-ghost {
-  display: inline-flex; align-items: center; padding: 1rem 2.25rem; font-size: 0.8rem;
-  letter-spacing: 0.2em; text-transform: uppercase; position: relative; overflow: hidden;
-  transition: color 0.6s ease, background-color 0.6s ease, border-color 0.6s ease;
+  display: inline-flex; align-items: center; justify-content: center; padding: 0.95rem 2.25rem; font-size: 0.85rem; font-weight: 600; border-radius: 2px;
+  letter-spacing: 0.08em; position: relative; overflow: hidden;
+  transition: color 0.4s ease, background-color 0.4s ease, border-color 0.4s ease;
 }
-.btn-gold { background: #E0A526; color: #1C0D38; }
-.btn-gold:hover { background: #FBF8FD; }
-.btn-ghost { border: 1px solid rgba(250, 249, 245, 0.5); color: #FBF8FD; }
-.btn-ghost:hover { background: #FBF8FD; color: #1C0D38; }
+.btn-gold { background: #C9A34A; color: #211037; border: 1px solid #C9A34A; }
+.btn-gold:hover { background: transparent; color: #C9A34A; }
+.btn-ghost { border: 1px solid rgba(255, 255, 255, 0.6); color: #FFFFFF; }
+.btn-ghost:hover { background: #FFFFFF; color: #211037; }
 
 .spotlight { background: radial-gradient(ellipse 60% 50% at 50% 30%, transparent 0%, rgba(28, 13, 56, 0.55) 100%); }
 .grain {
@@ -39,13 +37,13 @@ html.lenis, html.lenis body { height: auto; }
 }
 .arch { border-radius: 999px 999px 0 0; }
 
-.scroll-line { width: 1px; height: 48px; background: linear-gradient(#F3CD6E, transparent); animation: drip 2.2s ease-in-out infinite; transform-origin: top; }
+.scroll-line { width: 1px; height: 48px; background: linear-gradient(#C9A34A, transparent); animation: drip 2.2s ease-in-out infinite; transform-origin: top; }
 @keyframes drip { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
 
 .marquee-track { animation: marquee 60s linear infinite; }
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
-::selection { background: #E0A526; color: #1C0D38; }
+::selection { background: #C9A34A; color: #211037; }
 .no-scrollbar { scrollbar-width: none; }
 .gem-shine { filter: contrast(1.28) saturate(1.45) brightness(1.12); }
 .gem-sway { animation: gemSway 14s ease-in-out infinite; transform-origin: 50% 50%; }
@@ -58,7 +56,7 @@ html.lenis, html.lenis body { height: auto; }
 @media (min-width: 768px) { .hero-gem { -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 45%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 45%, transparent 100%); } }
 .kenburns { animation: kenburns 9s ease-out forwards; transform-origin: 50% 40%; }
 @keyframes kenburns { from { transform: scale(1.18) translate3d(0, 1.5%, 0); filter: brightness(0.7); } to { transform: scale(1.02) translate3d(0, 0, 0); filter: brightness(1); } }
-.member-card { background: radial-gradient(120% 140% at 100% 0%, #5B33A8 0%, #3D2178 40%, #1C0D38 100%); }
+.member-card { background: radial-gradient(120% 140% at 100% 0%, #35204F 0%, #35204F 40%, #211037 100%); }
 .card-shine { background: linear-gradient(115deg, transparent 30%, rgba(243, 205, 110, 0.25) 45%, rgba(255, 255, 255, 0.35) 50%, rgba(243, 205, 110, 0.2) 55%, transparent 70%); background-size: 250% 100%; animation: shine 6s ease-in-out infinite; mix-blend-mode: screen; }
 @keyframes shine { 0%, 100% { background-position: 120% 0; } 50% { background-position: -20% 0; } }
 .no-scrollbar::-webkit-scrollbar { display: none; }

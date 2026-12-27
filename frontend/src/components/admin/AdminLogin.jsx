@@ -25,16 +25,16 @@ export default function AdminLogin() {
     }
   };
 
-  const input = "mt-3 w-full border-0 border-b border-[#F3CD6E]/40 bg-transparent pb-3 text-lg text-[#FBF8FD] outline-none focus:border-[#E0A526]";
+  const input = "mt-3 w-full border-0 border-b border-[#C9A34A]/40 bg-transparent pb-3 text-lg text-[#F5F0E9] outline-none focus:border-[#C9A34A]";
   return (
-    <section data-testid="admin-login-page" className="flex min-h-screen items-center justify-center bg-[#1C0D38] px-6 pt-20">
-      <form onSubmit={submit} className="w-full max-w-md border border-[#E0A526]/40 p-10">
+    <section data-testid="admin-login-page" className="flex min-h-screen items-center justify-center bg-[#211037] px-6 pt-20">
+      <form onSubmit={submit} className="w-full max-w-md border border-[#C9A34A]/40 p-10">
         <img src="/media/pmg-emblem.png" alt="" className="h-16 w-16" />
-        <h1 className="mt-6 font-display text-4xl text-[#FBF8FD]">{a.login}</h1>
-        <label className="mt-10 block text-xs tracking-[0.2em] uppercase text-[#D2C6E6]">{a.email}
+        <h1 className="mt-6 font-display text-4xl text-[#F5F0E9]">{a.login}</h1>
+        <label className="mt-10 block text-xs tracking-[0.2em] uppercase text-[#F5F0E9]/80">{a.email}
           <input data-testid="admin-login-email" type="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className={input} />
         </label>
-        <label className="mt-8 block text-xs tracking-[0.2em] uppercase text-[#D2C6E6]">{a.password}
+        <label className="mt-8 block text-xs tracking-[0.2em] uppercase text-[#F5F0E9]/80">{a.password}
           <input data-testid="admin-login-password" type="password" required value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} className={input} />
         </label>
         {error && <p data-testid="admin-login-error" className="mt-6 text-sm text-[#F8A5A5]">{error}</p>}

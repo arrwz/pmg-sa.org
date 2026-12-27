@@ -22,13 +22,47 @@ export const NEWS = RAW_NEWS.map((n, i) => {
   return { ...n, slug: d.slug, url: d.url, body: { ar: d.ar, en: d.en.length ? d.en : d.ar }, imgs: d.imgs.length ? d.imgs : [n.img] };
 });
 
+const UP = "https://customer-assets-cm19k8pv.emergentagent.net/job_jewelry-storefront-1--7gi9dvel/artifacts";
+export const GROWTH_IMG = `${UP}/756799316f367e1d_watermarked_img_4773853991490554325.webp`;
+
+export const METALS = [
+  {
+    key: "gold", img: `${UP}/7abb819b6c397891_watermarked_img_2532667524076050273.webp`, ar: "الذهب", en: "Gold",
+    t: {
+      ar: ["يتحلى بالخصائص الطبيعية والكيميائية التي تؤهله لأن يُتوّج ملكاً على المعادن، وقد تفرّد بهذه المكانة على باقي المعادن منذ القدم وحتى العصر الحالي.", "الذهب خامل كيميائياً، لا يتأثر بالهواء أو الحرارة أو الرطوبة، لذلك لا يصدأ ولا يتغيّر لونه ولا ينطفئ بريقه، وهو قابل للطرق والسحب، وغير قابل للتآكل، ولا يذوب في الأحماض القوية المفردة.", "يأتي لون الذهب في الطبيعة أصفر، ويمكن الحصول على درجات لونية متعددة مثل الأصفر الباهت والأحمر والأصفر الوردي، وأخيراً اللون البنفسجي."],
+      en: ["Its natural and chemical properties have crowned it king of metals, a distinction it has held over all other metals from antiquity to the present day.", "Gold is chemically inert and unaffected by air, heat or humidity, so it never rusts, changes colour or loses its lustre. It is malleable and ductile, resists corrosion and does not dissolve in single strong acids.", "Gold is naturally yellow, and can be worked into a range of shades such as pale yellow, red and rose yellow, and finally violet."],
+    },
+  },
+  {
+    key: "silver", img: `${UP}/0fd1d33abbf5f6bc_watermarked_img_7189009669123718775.webp`, ar: "الفضة", en: "Silver",
+    t: {
+      ar: ["اسم الفضة مشتق من الاسم اللاتيني ARGENTUM ويعني الأبيض اللامع، وتتميز الفضة بثقلها ولمعانها الساطع.", "استُعملت منذ فجر التاريخ عملةً نقدية، كما استُعملت في صنع الحلي والأواني والطلاء، وبسبب ندرتها وخواصها الكيميائية والفيزيائية اعتُبرت من المعادن الثمينة مثل الذهب والبلاتين.", "تُستخدم الفضة حالياً في صنع الحلي الفضية سواء في التصاميم الشعبية والتراثية أو التصاميم الحديثة، وتُضاف إليها معادن أخرى لتقسيتها مثل النحاس والنيكل والكروم بنسب متعارف عليها كما في الذهب."],
+      en: ["The name derives from the Latin ARGENTUM, meaning shining white. Silver is distinguished by its weight and brilliant lustre.", "Since the dawn of history it has served as currency and been used for jewellery, vessels and plating. Its rarity and chemical and physical properties place it among the precious metals alongside gold and platinum.", "Today silver is used for jewellery in both folk and heritage designs and modern ones, alloyed with metals such as copper, nickel and chromium in established proportions, as with gold."],
+    },
+  },
+  {
+    key: "platinum", img: `${UP}/f1929b9a7ac1cdfc_watermarked_img_1642839780891141658.webp`, ar: "البلاتين", en: "Platinum",
+    t: {
+      ar: ["يُعدّ البلاتين الأحدث عهداً في عالم المجوهرات الراقية، ويراه البعض المعدن الثمين المتفوّق على الذهب والفضة، بل إن البعض يرى أن الأحجار الكريمة النادرة لا ينبغي أن تُركّب إلا عليه لندرة الاثنين معاً.", "أُطلق عليه اسم «الفضة الفجّة» أي غير الناضجة، وجاء هذا الاسم من المستكشفين الإسبان الذين وجدوه في أمريكا الجنوبية بادئ الأمر، ثم عُرف منذ القرن الثامن عشر معدناً جديداً.", "يمنح البلاتين بندرته ومتانته الصائغَ ومُقتني المجوهرات قوةً تحمي الأحجار الكريمة من السقوط أو الكسر. ويوجد متحداً مع عناصر معدنية نادرة تُعرف بمعادن مجموعة البلاتين PGM: البلاتين والروديوم والبلاديوم والإيريديوم والروثينيوم والأوزميوم."],
+      en: ["Platinum is the youngest metal in the world of fine jewellery. Some consider it superior to gold and silver, and some hold that rare gemstones should be set in nothing else, given the rarity of both.", "It was called \"unripe silver\" by the Spanish explorers who first found it in South America, and from the eighteenth century it became recognised as a new metal.", "Its rarity and durability give jewellers and collectors a strength that protects gemstones from falling or breaking. It occurs alongside rare elements known as the platinum group metals (PGM): platinum, rhodium, palladium, iridium, ruthenium and osmium."],
+    },
+  },
+  {
+    key: "emerald", img: `${UP}/176b91cccda9e3f7_watermarked_img_18124946318965042684.webp`, ar: "الزمرد", en: "Emerald",
+    t: {
+      ar: ["تتراوح ألوان الزمرد بين الأخضر الزجاجي الذي يُطلق عليه VITREOUS سواء كان مركّز اللون أو خفيفاً، والأخضر العشبي المتدرّج الذي يُطلق عليه RESINOUS.", "والزمرد حجر سريع الكسر ويتأثر بسهولة بالحرارة، مما قد يؤدي أحياناً إلى تصدّعه وانكساره."],
+      en: ["Emerald colours range from a glassy green known as VITREOUS, whether deeply or lightly saturated, to a graduated grassy green known as RESINOUS.", "Emerald is a brittle stone that is easily affected by heat, which can sometimes cause it to crack and break."],
+    },
+  },
+];
+
 export const DESIGNS = [
-  { img: "/media/designers/1.jpg", ar: "عقد اللؤلؤ النجدي", en: "Najdi Pearl Necklace", mat: { ar: "ذهب عيار 21 ولؤلؤ طبيعي", en: "21k gold & natural pearls" } },
-  { img: "/media/designers/2.jpg", ar: "سوار سعف النخيل", en: "Palm Frond Cuff", mat: { ar: "ذهب عيار 18 وألماس", en: "18k gold & diamonds" } },
-  { img: "/media/designers/3.jpg", ar: "خاتم المشربية", en: "Mashrabiya Ring", mat: { ar: "زمرد وذهب أصفر", en: "Emerald & yellow gold" } },
-  { img: "/media/designers/4.jpg", ar: "أقراط الياقوت", en: "Ruby Arabesque Earrings", mat: { ar: "ياقوت أحمر وألماس", en: "Ruby & diamonds" } },
-  { img: "/media/designers/5.jpg", ar: "بروش الصقر", en: "Falcon Brooch", mat: { ar: "ألماس وسترين وذهب", en: "Diamonds, citrine & gold" } },
-  { img: "/media/designers/6.jpg", ar: "قلادة الفيروز التراثية", en: "Heritage Turquoise Choker", mat: { ar: "ذهب وفيروز", en: "Gold & turquoise" } },
+  { img: "/media/v2/craft_1.jpg", ar: "طرق الصفائح الذهبية", en: "Forging gold sheet", mat: { ar: "مهارة الطرق والتشكيل", en: "The art of hammering and shaping" } },
+  { img: "/media/v2/craft_2.jpg", ar: "قلادة نجدية تراثية", en: "Najdi heritage necklace", mat: { ar: "ذهب مخرم ومسكوكات", en: "Filigree gold and coins" } },
+  { img: "/media/v2/craft_3.jpg", ar: "ترصيع الأحجار يدوياً", en: "Hand stone setting", mat: { ar: "دقة الترصيع في الذهب", en: "Precision setting in gold" } },
+  { img: "/media/v2/craft_4.jpg", ar: "صهر الذهب وصبّه", en: "Melting and casting gold", mat: { ar: "من البوتقة إلى القالب", en: "From crucible to mould" } },
+  { img: "/media/v2/craft_5.jpg", ar: "حُلي بدوية تراثية", en: "Bedouin heritage jewellery", mat: { ar: "فضة وفيروز وعقيق", en: "Silver, turquoise and carnelian" } },
+  { img: "/media/v2/craft_6.jpg", ar: "نقش الزخارف العربية", en: "Engraving arabesques", mat: { ar: "نقش يدوي على الذهب", en: "Hand engraving on gold" } },
 ];
 
 export const PARTNERS = [
@@ -45,9 +79,9 @@ export const T = {
     switchTo: "EN",
     heroOver: "المملكة العربية السعودية",
     heroLines: ["جمعية المعادن الثمينة", "والأحجار الكريمة"],
-    heroSub: "نعمل على تطوير قطاع المعادن الثمينة والأحجار الكريمة في المملكة العربية السعودية، ودعم وتمكين العاملين فيه.",
+    heroSub: "نعمل على تطوير قطاع المعادن الثمينة والأحجار الكريمة في المملكة العربية السعودية، وتعزيز نموه وتمكين العاملين فيه.",
     heroCta: "عن الجمعية",
-    heroCta2: "اكتشف المقتنيات",
+    heroCta2: "استكشف القطاع",
     scroll: "مرّر",
     marquee: ["الذهب", "الألماس", "الزمرد", "الياقوت", "البلاتين", "الفضة", "اللؤلؤ", "الصياغة"],
     aboutOver: "نبذة عنا",
@@ -55,9 +89,9 @@ export const T = {
     aboutBody: "جمعية غير ربحية تُعنى بقطاع المعادن الثمينة والأحجار الكريمة في المملكة العربية السعودية، وتهدف إلى تطوير القطاع، ورفع كفاءة العاملين فيه، ودعم المصممين والحرفيين، ونشر الوعي بأهمية القطاع ودوره في الاقتصاد الوطني.",
     pillars: [["تطوير القطاع", "الارتقاء بمنظومة المعادن الثمينة والأحجار الكريمة في المملكة."], ["رفع الكفاءة", "تعزيز القدرات الفنية والإدارية للعاملين في القطاع."], ["دعم المبدعين", "تمكين المصممين والحرفيين وتشجيع الإبداع والابتكار."], ["نشر الوعي", "إبراز دور القطاع الحيوي في دعم الاقتصاد الوطني."]],
     aboutLink: "اقرأ المزيد",
-    creOver: "المجوهرات الرفيعة",
+    creOver: "المعادن والأحجار",
     creTitle: "عالمٌ من الضوء والمعدن",
-    creSub: "مختارات من فنون الصياغة والأحجار الكريمة",
+    creSub: "تعرّف على أبرز المعادن الثمينة والأحجار الكريمة وخصائصها.",
     cre: ["الأحجار الكريمة", "أقراط الياقوت الأزرق", "خاتم الألماس", "سوار الذهب", "سبائك الذهب", "حِرفة الصائغ"],
     view: "عرض",
     newsOver: "آخر الأخبار",
@@ -90,8 +124,8 @@ export const T = {
       f: { name: "الاسم الرباعي", national_id: "رقم الهوية / الإقامة", birth_date: "تاريخ الميلاد", gender: "الجنس", male: "ذكر", female: "أنثى", nationality: "الجنسية", job_title: "المسمى الوظيفي", education: "المؤهل العلمي", experience: "سنوات الخبرة في القطاع", secPersonal: "البيانات الشخصية", secContact: "بيانات التواصل", secWork: "البيانات المهنية", required: "* حقول إلزامية", errs: { name: "اكتب الاسم كاملًا", national_id: "رقم الهوية 10 أرقام يبدأ بـ 1 أو 2", birth_date: "يجب أن يكون العمر 18 عامًا أو أكثر", gender: "اختر الجنس", nationality: "اكتب الجنسية", email: "بريد إلكتروني غير صحيح", phone: "رقم جوال سعودي يبدأ بـ 05", city: "اكتب المدينة", organization: "اكتب جهة العمل" }, email: "البريد الإلكتروني", phone: "رقم الجوال", city: "المدينة", organization: "جهة العمل", activity: "مجال النشاط", notes: "ملاحظات إضافية", category: "فئة العضوية", send: "إرسال الطلب", sending: "جارٍ الإرسال…" },
       ok: "تم استلام طلبك، سنتواصل معك قريبًا.", req: "يرجى تصحيح الحقول المظللة باللون الأحمر.", err: "تعذّر الإرسال، تأكد من البيانات وحاول مجددًا.",
     },
-    desTitle: "أيادٍ سعودية تصوغ الضوء",
-    desSub: "أعمال مختارة للمصممين والحرفيين السعوديين الأعضاء في الجمعية.",
+    desTitle: "أيادٍ سعودية تصوغ الحُلي",
+    desSub: "إبداع محلي.. وحرفية تتوارثها الأجيال",
     designer: "[اسم المصمم/ة]",
     drag: "اسحب للاستكشاف",
     back: "العودة إلى الأخبار",
@@ -109,9 +143,9 @@ export const T = {
     switchTo: "عربي",
     heroOver: "Kingdom of Saudi Arabia",
     heroLines: ["Precious Metals", "& Gemstones"],
-    heroSub: "We develop the precious metals and gemstones sector in Saudi Arabia, and support and empower those who work in it.",
+    heroSub: "We work to develop the precious metals and gemstones sector in the Kingdom of Saudi Arabia, foster its growth and empower those who work in it.",
     heroCta: "About the Association",
-    heroCta2: "Discover the creations",
+    heroCta2: "Explore the sector",
     scroll: "Scroll",
     marquee: ["Gold", "Diamond", "Emerald", "Ruby", "Platinum", "Silver", "Pearl", "Goldsmithing"],
     aboutOver: "Who we are",
@@ -119,9 +153,9 @@ export const T = {
     aboutBody: "A non-profit association dedicated to the precious metals and gemstones sector in Saudi Arabia. It aims to develop the sector, raise the competence of its workers, support designers and artisans, and spread awareness of the sector's role in the national economy.",
     pillars: [["Develop the sector", "Elevating the precious metals and gemstones ecosystem in the Kingdom."], ["Raise competence", "Strengthening technical and managerial capabilities."], ["Support creators", "Empowering designers and artisans, encouraging innovation."], ["Spread awareness", "Highlighting the sector's vital role in the national economy."]],
     aboutLink: "Read more",
-    creOver: "High Jewelry",
+    creOver: "Metals & Gemstones",
     creTitle: "A world of light and metal",
-    creSub: "A selection from the arts of goldsmithing and gemstones",
+    creSub: "Discover the leading precious metals and gemstones and their properties.",
     cre: ["Precious gemstones", "Sapphire earrings", "Diamond solitaire", "Gold bangle", "Gold bullion", "The jeweler's craft"],
     view: "View",
     newsOver: "Latest News",
@@ -154,8 +188,8 @@ export const T = {
       f: { name: "Full name", national_id: "National ID / Iqama", birth_date: "Date of birth", gender: "Gender", male: "Male", female: "Female", nationality: "Nationality", job_title: "Job title", education: "Education", experience: "Years of experience in the sector", secPersonal: "Personal details", secContact: "Contact details", secWork: "Professional details", required: "* Required fields", errs: { name: "Enter your full name", national_id: "ID must be 10 digits starting with 1 or 2", birth_date: "You must be 18 or older", gender: "Select gender", nationality: "Enter nationality", email: "Invalid email", phone: "Saudi mobile starting with 05", city: "Enter city", organization: "Enter employer" }, email: "Email address", phone: "Mobile number", city: "City", organization: "Employer", activity: "Field of activity", notes: "Additional notes", category: "Membership category", send: "Submit application", sending: "Sending…" },
       ok: "Your application has been received. We will contact you soon.", req: "Please fix the fields highlighted in red.", err: "Could not send. Check your details and try again.",
     },
-    desTitle: "Saudi hands that set light in gold",
-    desSub: "Selected works by Saudi designers and artisans who are members of the Association.",
+    desTitle: "Saudi hands crafting jewellery",
+    desSub: "Local creativity.. craftsmanship passed down through generations",
     designer: "[Designer name]",
     drag: "Drag to explore",
     back: "Back to news",

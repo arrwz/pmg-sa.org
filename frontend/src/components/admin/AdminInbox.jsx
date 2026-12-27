@@ -9,7 +9,7 @@ import { Applications } from "./Applications";
 import { Stats } from "./Stats";
 import { Users } from "./Users";
 
-const BADGE = { new: "bg-[#E0A526] text-[#1C0D38]", read: "bg-[#F1EAF9] text-[#3D2178]", replied: "bg-[#3D2178] text-white" };
+const BADGE = { new: "bg-[#C9A34A] text-[#211037]", read: "bg-[#F5F0E9] text-[#35204F]", replied: "bg-[#35204F] text-white" };
 
 export default function AdminInbox() {
   const { t } = useLang();
@@ -55,19 +55,19 @@ export default function AdminInbox() {
   const current = (items || []).find((m) => m.id === sel);
 
   return (
-    <section data-testid="admin-inbox-page" className="min-h-screen bg-[#FBF8FD]">
-      <div className="bg-[#1C0D38] px-6 pb-10 pt-28 text-[#FBF8FD] lg:px-12">
+    <section data-testid="admin-inbox-page" className="min-h-screen bg-[#F5F0E9]">
+      <div className="bg-[#211037] px-6 pb-10 pt-28 text-[#F5F0E9] lg:px-12">
         <div className="mx-auto flex max-w-[1440px] items-end justify-between">
           <h1 className="font-display text-4xl lg:text-6xl">{a.title}</h1>
-          <button data-testid="admin-logout-btn" onClick={logout} className="inline-flex items-center gap-2 text-sm text-[#F3CD6E]"><LogOut className="h-4 w-4" />{a.logout}</button>
+          <button data-testid="admin-logout-btn" onClick={logout} className="inline-flex items-center gap-2 text-sm text-[#C9A34A]"><LogOut className="h-4 w-4" />{a.logout}</button>
         </div>
         <Stats a={a} refreshKey={`${statsKey}-${items?.length}-${(items || []).filter((m) => m.status === "new").length}`} />
         <div className="mx-auto mt-8 flex max-w-[1440px] gap-6">
           {["messages", "applications", ...(isAdmin ? ["users"] : [])].map((k) => (
-            <button key={k} data-testid={`admin-tab-${k}`} onClick={() => setTab(k)} className={`border-b-2 pb-2 text-sm transition-colors ${tab === k ? "border-[#E0A526] text-[#FBF8FD]" : "border-transparent text-[#BBADD6]"}`}>{a[k]}</button>
+            <button key={k} data-testid={`admin-tab-${k}`} onClick={() => setTab(k)} className={`border-b-2 pb-2 text-sm transition-colors ${tab === k ? "border-[#C9A34A] text-[#F5F0E9]" : "border-transparent text-[#F5F0E9]/70"}`}>{a[k]}</button>
           ))}
         </div>
-        {me && !isAdmin && <p data-testid="admin-staff-note" className="mx-auto mt-4 max-w-[1440px] text-xs text-[#F3CD6E]">{a.staffNote}</p>}
+        {me && !isAdmin && <p data-testid="admin-staff-note" className="mx-auto mt-4 max-w-[1440px] text-xs text-[#C9A34A]">{a.staffNote}</p>}
       </div>
       {tab === "users" && isAdmin ? (
         <div className="mx-auto max-w-[1440px] px-6 py-8 lg:px-12"><Users a={a} me={me} /></div>
@@ -77,22 +77,22 @@ export default function AdminInbox() {
       <div className="mx-auto max-w-[1440px] px-6 py-8 lg:px-12">
         <div className="mb-6 flex flex-wrap gap-2">
           {["all", "new", "read", "replied"].map((f) => (
-            <button key={f} data-testid={`admin-filter-${f}`} onClick={() => setFilter(f)} className={`px-4 py-2 text-sm transition-colors ${filter === f ? "bg-[#3D2178] text-white" : "border border-[#3D2178]/20 text-[#3D2178]"}`}>
+            <button key={f} data-testid={`admin-filter-${f}`} onClick={() => setFilter(f)} className={`px-4 py-2 text-sm transition-colors ${filter === f ? "bg-[#35204F] text-white" : "border border-[#35204F]/20 text-[#35204F]"}`}>
               {a[f]} ({(items || []).filter((m) => f === "all" || m.status === f).length})
             </button>
           ))}
         </div>
-        <div className="grid border border-[#3D2178]/15 bg-white lg:grid-cols-[380px_1fr]">
-          <ul data-testid="admin-message-list" className="max-h-[70vh] overflow-y-auto border-b border-[#3D2178]/15 lg:border-b-0 lg:border-e" data-lenis-prevent>
-            {items && !list.length && <li className="p-6 text-[#5E5472]">{a.empty}</li>}
+        <div className="grid border border-[#35204F]/15 bg-white lg:grid-cols-[380px_1fr]">
+          <ul data-testid="admin-message-list" className="max-h-[70vh] overflow-y-auto border-b border-[#35204F]/15 lg:border-b-0 lg:border-e" data-lenis-prevent>
+            {items && !list.length && <li className="p-6 text-[#35204F]">{a.empty}</li>}
             {list.map((m) => (
               <li key={m.id}>
-                <button data-testid={`admin-message-${m.id}`} onClick={() => open(m)} className={`block w-full border-b border-[#3D2178]/10 p-5 text-start transition-colors ${sel === m.id ? "bg-[#F1EAF9]" : "hover:bg-[#FBF8FD]"}`}>
+                <button data-testid={`admin-message-${m.id}`} onClick={() => open(m)} className={`block w-full border-b border-[#35204F]/10 p-5 text-start transition-colors ${sel === m.id ? "bg-[#F5F0E9]" : "hover:bg-[#F5F0E9]"}`}>
                   <div className="flex items-center justify-between gap-3">
-                    <span className={`truncate text-[#2E2442] ${m.status === "new" ? "font-bold" : ""}`}>{m.name}</span>
+                    <span className={`truncate text-[#211037] ${m.status === "new" ? "font-bold" : ""}`}>{m.name}</span>
                     <span className={`shrink-0 px-2 py-0.5 text-xs ${BADGE[m.status]}`}>{a[m.status]}</span>
                   </div>
-                  <p className="mt-1 truncate text-sm text-[#5E5472]">{m.subject || m.message}</p>
+                  <p className="mt-1 truncate text-sm text-[#35204F]">{m.subject || m.message}</p>
                 </button>
               </li>
             ))}

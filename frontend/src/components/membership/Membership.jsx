@@ -47,20 +47,20 @@ export default function Membership() {
     <div data-testid="membership-page">
       <MemHero m={m} />
       <MemCategories m={m} onApply={apply} />
-      <section id="apply" data-testid="membership-form-section" className="bg-[#1C0D38] py-24 lg:py-36">
+      <section id="apply" data-testid="membership-form-section" className="bg-[#211037] py-24 lg:py-36">
         <div className="mx-auto grid max-w-[1440px] gap-16 px-6 lg:grid-cols-12 lg:px-12">
           <div className="lg:col-span-4">
             <Reveal><Overline light>{m.formOver}</Overline></Reveal>
-            <Reveal delay={0.1}><h2 className="mt-6 font-display text-4xl text-[#FBF8FD] lg:text-6xl">{m.formTitle}</h2></Reveal>
-            <Reveal delay={0.2}><p className="mt-6 text-[#D2C6E6]">{m.formSub}</p></Reveal>
+            <Reveal delay={0.1}><h2 className="mt-6 font-display text-4xl text-[#F5F0E9] lg:text-6xl">{m.formTitle}</h2></Reveal>
+            <Reveal delay={0.2}><p className="mt-6 text-[#F5F0E9]/80">{m.formSub}</p></Reveal>
           </div>
           <Reveal delay={0.15} className="lg:col-span-8">
             <form data-testid="membership-form" onSubmit={submit} className="grid gap-10 sm:grid-cols-2">
               <div className="sm:col-span-2">
-                <span className="text-xs tracking-[0.2em] uppercase text-[#D2C6E6]">{m.f.category}</span>
+                <span className="text-xs tracking-[0.2em] uppercase text-[#F5F0E9]/80">{m.f.category}</span>
                 <div className="mt-4 flex flex-wrap gap-3">
                   {Object.entries(m.cats).map(([id, c]) => (
-                    <button type="button" key={id} data-testid={`membership-category-${id}`} onClick={() => setCat(id)} className={`px-6 py-3 text-sm transition-colors duration-500 ${cat === id ? "bg-[#E0A526] text-[#1C0D38]" : "border border-[#F3CD6E]/40 text-[#FBF8FD] hover:border-[#E0A526]"}`}>{c.name}</button>
+                    <button type="button" key={id} data-testid={`membership-category-${id}`} onClick={() => setCat(id)} className={`px-6 py-3 text-sm transition-colors duration-500 ${cat === id ? "bg-[#C9A34A] text-[#211037]" : "border border-[#C9A34A]/40 text-[#F5F0E9] hover:border-[#C9A34A]"}`}>{c.name}</button>
                   ))}
                 </div>
               </div>

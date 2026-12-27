@@ -21,7 +21,7 @@ const Gallery = ({ imgs, title }) => {
         ))}
       </div>
       <Dialog open={!!open} onOpenChange={(v) => !v && setOpen(null)}>
-        <DialogContent data-testid="news-gallery-lightbox" className="max-w-5xl border-[#E0A526]/40 bg-[#1C0D38] p-0">
+        <DialogContent data-testid="news-gallery-lightbox" className="max-w-5xl border-[#C9A34A]/40 bg-[#211037] p-0">
           <DialogTitle className="sr-only">{title}</DialogTitle>
           {open && <img src={open} alt={title} className="max-h-[85vh] w-full object-contain" />}
         </DialogContent>
@@ -36,13 +36,13 @@ const Nav = ({ idx, t, lang }) => {
   const Back = lang === "ar" ? ArrowRight : ArrowLeft;
   const Fwd = lang === "ar" ? ArrowLeft : ArrowRight;
   return (
-    <div className="grid gap-px bg-[#E0A526]/30 md:grid-cols-2">
+    <div className="grid gap-px bg-[#C9A34A]/30 md:grid-cols-2">
       {[[prev, t.prev, Back, "prev"], [next, t.next, Fwd, "next"]].map(([n, label, Icon, k]) => (
-        <div key={k} className="bg-[#FBF8FD]">
+        <div key={k} className="bg-[#F5F0E9]">
           {n && (
-            <Link data-testid={`news-${k}-link`} to={`/news/${n.slug}`} className="group flex h-full flex-col gap-3 p-8 transition-colors duration-500 hover:bg-[#F1EAF9]">
-              <span className="flex items-center gap-2 text-xs tracking-[0.2em] uppercase text-[#94650A]">{k === "prev" && <Icon className="h-4 w-4" />}{label}{k === "next" && <Icon className="h-4 w-4" />}</span>
-              <span className="font-display text-xl text-[#3D2178]">{n[lang]}</span>
+            <Link data-testid={`news-${k}-link`} to={`/news/${n.slug}`} className="group flex h-full flex-col gap-3 p-8 transition-colors duration-500 hover:bg-[#F5F0E9]">
+              <span className="flex items-center gap-2 text-xs tracking-[0.2em] uppercase text-[#35204F]">{k === "prev" && <Icon className="h-4 w-4" />}{label}{k === "next" && <Icon className="h-4 w-4" />}</span>
+              <span className="font-display text-xl text-[#35204F]">{n[lang]}</span>
             </Link>
           )}
         </div>
@@ -56,17 +56,17 @@ export default function NewsDetail() {
   const { t, lang } = useLang();
   const idx = NEWS.findIndex((n) => n.slug === slug);
   const n = NEWS[idx];
-  if (!n) return <div data-testid="news-not-found" className="flex min-h-screen items-center justify-center bg-[#1C0D38] font-display text-3xl text-[#FBF8FD]">{t.notFound}</div>;
+  if (!n) return <div data-testid="news-not-found" className="flex min-h-screen items-center justify-center bg-[#211037] font-display text-3xl text-[#F5F0E9]">{t.notFound}</div>;
   const Back = lang === "ar" ? ArrowRight : ArrowLeft;
 
   return (
-    <article data-testid="news-detail-page" className="bg-[#FBF8FD]">
-      <header className="relative flex min-h-[85svh] items-end overflow-hidden bg-[#1C0D38] text-[#FBF8FD]">
+    <article data-testid="news-detail-page" className="bg-[#F5F0E9]">
+      <header className="relative flex min-h-[85svh] items-end overflow-hidden bg-[#211037] text-[#F5F0E9]">
         <motion.img key={n.slug} initial={{ scale: 1.15, opacity: 0 }} animate={{ scale: 1, opacity: 0.55 }} transition={{ duration: 2, ease: EASE }} src={n.imgs[0]} alt="" className="absolute inset-0 h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#1C0D38] via-[#1C0D38]/60 to-[#1C0D38]/40" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#211037] via-[#211037]/60 to-[#211037]/40" />
         <div className="relative mx-auto w-full max-w-[1440px] px-6 pb-16 pt-32 lg:px-12 lg:pb-24">
-          <Link data-testid="news-back-link" to="/" state={{ scrollTo: "news" }} className="link-line inline-flex items-center gap-2 text-xs tracking-[0.2em] uppercase text-[#F3CD6E]"><Back className="h-4 w-4" />{t.back}</Link>
-          <p className="mt-10 text-sm tracking-[0.15em] text-[#E9E1F5]">{n.d[lang]}</p>
+          <Link data-testid="news-back-link" to="/" state={{ scrollTo: "news" }} className="link-line inline-flex items-center gap-2 text-xs tracking-[0.2em] uppercase text-[#C9A34A]"><Back className="h-4 w-4" />{t.back}</Link>
+          <p className="mt-10 text-sm tracking-[0.15em] text-[#F5F0E9]">{n.d[lang]}</p>
           <h1 key={`${n.slug}-${lang}`} data-testid="news-detail-title" className="mt-4 max-w-5xl overflow-hidden font-display text-3xl leading-[1.3] sm:text-5xl lg:text-6xl">
             <motion.span className="block" initial={{ y: "110%" }} animate={{ y: 0 }} transition={{ duration: 1.2, delay: 0.3, ease: EASE }}>{n[lang]}</motion.span>
           </h1>
@@ -76,13 +76,13 @@ export default function NewsDetail() {
         <aside className="lg:col-span-3"><Reveal><Overline>{t.newsOver}</Overline></Reveal></aside>
         <div data-testid="news-detail-body" className="space-y-6 lg:col-span-8">
           {n.body[lang].map((p, i) => (
-            <Reveal key={p.slice(0, 30)} delay={i * 0.08}><p className={`leading-loose text-[#2E2442] ${i === 0 ? "font-display text-xl leading-loose text-[#3D2178] lg:text-2xl" : "text-lg"}`}>{p}</p></Reveal>
+            <Reveal key={p.slice(0, 30)} delay={i * 0.08}><p className={`leading-loose text-[#211037] ${i === 0 ? "font-display text-xl leading-loose text-[#35204F] lg:text-2xl" : "text-lg"}`}>{p}</p></Reveal>
           ))}
-          <a data-testid="news-source-link" href={n.url} target="_blank" rel="noreferrer" className="link-line inline-flex items-center gap-2 pt-6 text-xs tracking-[0.2em] uppercase text-[#94650A]">{t.source}<ExternalLink className="h-3.5 w-3.5" /></a>
+          <a data-testid="news-source-link" href={n.url} target="_blank" rel="noreferrer" className="link-line inline-flex items-center gap-2 pt-6 text-xs tracking-[0.2em] uppercase text-[#35204F]">{t.source}<ExternalLink className="h-3.5 w-3.5" /></a>
         </div>
       </div>
       <section className="mx-auto max-w-[1440px] px-6 pb-24 lg:px-12">
-        <Reveal><h2 className="mb-10 font-display text-3xl text-[#3D2178] lg:text-5xl">{t.gallery}</h2></Reveal>
+        <Reveal><h2 className="mb-10 font-display text-3xl text-[#35204F] lg:text-5xl">{t.gallery}</h2></Reveal>
         <Gallery imgs={n.imgs} title={n[lang]} />
       </section>
       <Nav idx={idx} t={t} lang={lang} />
